@@ -17,6 +17,8 @@ export type LinkStatus =
   | "connected"
   | "error"
   | "unsupported"
+  | "busy" // USB 포트를 다른 프로그램이 쓰는 중
+  | "cancelled" // USB 포트를 고르지 않음
 
 // 하드웨어(lamp_full.ino)와 같은 값
 export const HW = {

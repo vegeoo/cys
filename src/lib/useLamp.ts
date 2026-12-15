@@ -121,8 +121,9 @@ export function useLamp(): LampController {
         },
         () => setStatus("idle"),
       )
-    } catch {
-      setStatus("error")
+    } catch (error) {
+      const name = error instanceof Error ? error.name : ""
+      setStatus(name === "NotFoundError" ? "cancelled" : "busy")
     }
   }
 
