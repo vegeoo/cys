@@ -454,7 +454,7 @@
     --size: 1;
     position: relative;
     width: calc(260px * var(--size));
-    height: calc(600px * var(--size));
+    height: calc(500px * var(--size));
     perspective: 900px;
   }
 
@@ -689,7 +689,7 @@
   .state-figure {
     display: grid;
     place-items: center;
-    height: 270px;
+    height: 230px;
   }
 
   .state-name {
@@ -889,13 +889,13 @@
     .section { padding-block: var(--space-16); }
     .keyword { grid-template-columns: minmax(0, 1fr); }
     .states { grid-template-columns: minmax(0, 1fr); }
-    .state-figure { height: 270px; }
+    .state-figure { height: 230px; }
     .photos { grid-template-columns: minmax(0, 1fr); }
     .specs { grid-template-columns: minmax(0, 1fr); }
     .specs dd { padding-top: 0; border-top: 0; }
     .type-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
     .live { padding: var(--space-4); }
-    .hero-stage .lamp { --size: 0.6; }
+    .hero-stage .lamp { --size: 0.7; }
     .nav a { padding: 0 var(--space-3); }
     .nav-brand { padding: 0 var(--space-3); }
     .live-readings { gap: var(--space-2); }
