@@ -9,16 +9,15 @@ const SOURCES: { id: Source; label: string }[] = [
 ]
 
 export function stateSentence(state: LampState, autoClosed: boolean) {
-  if (!state.power) return "꺼져 있어요. 켜면 은은한 빛부터 돌아와요."
-  if (autoClosed) return "열린 지 8초가 지나 패널을 닫았어요. 다시 습해지면 열려요."
-  if (state.level === 0) return "공기가 맑아요. 은은한 빛만 켜 두었어요."
-  const pct = Math.round(state.level * 100)
-  if (pct >= 100) return "많이 습해요. 볕을 가장 밝게 켜고 패널을 끝까지 열었어요."
-  return `습기를 감지했어요. 볕을 ${pct}% 밝히고 패널을 열었어요.`
+  if (!state.power) return "꺼져 있어요."
+  if (autoClosed) return "다시 닫혔어요."
+  if (state.level === 0) return "공기가 맑아요."
+  if (state.level >= 1) return "많이 습해요. 활짝 열었어요."
+  return "습기를 느꼈어요. 열리는 중이에요."
 }
 
 function statusText(source: Source, status: LinkStatus) {
-  if (source === "demo") return "데모 모드: 아래 막대로 습도를 바꿔 볼 수 있어요."
+  if (source === "demo") return ""
   if (status === "unsupported") {
     return source === "usb"
       ? "이 브라우저는 USB 연결을 지원하지 않아요. 데스크톱 크롬이나 엣지에서 열어 주세요."
@@ -55,21 +54,21 @@ export default function LivePanel({ lamp }: { lamp: LampController }) {
 
       <div className="live-readings">
         <div>
-          <span className="reading-label">습도 (감지)</span>
+          <span className="reading-label">습도</span>
           <span className="reading-value">
             {state.humidity === null ? "–" : Math.round(state.humidity)}
             <span className="reading-unit">%</span>
           </span>
         </div>
         <div>
-          <span className="reading-label">밝기 (볕)</span>
+          <span className="reading-label">빛</span>
           <span className="reading-value">
             {lightPct}
             <span className="reading-unit">%</span>
           </span>
         </div>
         <div>
-          <span className="reading-label">패널 (환기)</span>
+          <span className="reading-label">패널</span>
           <span className="reading-value">
             {openPct}
             <span className="reading-unit">%</span>
@@ -112,7 +111,7 @@ export default function LivePanel({ lamp }: { lamp: LampController }) {
           ))}
         </div>
       </div>
-      <p className="link-status">{statusText(source, status)}</p>
+      {source !== "demo" && <p className="link-status">{statusText(source, status)}</p>}
     </section>
   )
 }

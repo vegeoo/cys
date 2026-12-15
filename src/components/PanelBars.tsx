@@ -8,7 +8,7 @@ export default function PanelBars({ panels }: { panels: readonly number[] }) {
     <div className="panel-bars" aria-label="패널별 열림">
       {panels.map((open, i) => (
         <div className="panel-bar" key={i}>
-          <span>패널 {i + 1}</span>
+          <span>{i + 1}</span>
           <span className="panel-track">
             <span
               className="panel-fill"
