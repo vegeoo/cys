@@ -3,51 +3,32 @@
 ## 스택
 
 - React, TypeScript, Vite, Tailwind CSS v4 구조를 유지한다.
-- `@supabase/supabase-js` v2를 유지하고 UI 라이브러리나 유료 API를 추가하지 않는다.
-- 결로와 물방울은 Canvas API, 최근 습도 추이는 SVG로 직접 그린다.
+- 글꼴: `pretendard`, `@fontsource/noto-serif-kr` (npm 패키지, 외부 요청 없음)
+- `@supabase/supabase-js` v2
 
 ## 파일 구조
 
 ```text
 src/
-  product.ts
-  lib/supabase.ts
-  lib/device.ts
+  product.ts          제품명, 컨셉, 키워드, 상태, 사용 장면, 사양
+  designTokens.ts     디자인 시스템 섹션에 보여 줄 토큰
+  lib/lamp.ts         조명 상태 모델, 하드웨어 값(HW), DATA 줄 해석
+  lib/useLamp.ts      데모 / 실시간 / USB 상태 관리, 패널 타이밍
+  lib/device.ts       Supabase 실시간 연결
+  lib/serial.ts       Web Serial(USB) 연결
   components/
-    ProductHeader.tsx
-    BreathGlass.tsx
-    CondensationCanvas.tsx
-    HumidityDisplay.tsx
-    ConnectionControl.tsx
-    DemoControl.tsx
-    PowerToggle.tsx
-    SensorChart.tsx
+    Atmosphere.tsx    빛 번짐, 잎 그림자, 질감
+    LampFigure.tsx    조명 정면 그래픽
+    LivePanel.tsx     상태 문장, 수치, 컨트롤
+    PanelBars.tsx     패널별 열림 막대
   App.tsx
-styles/globals.css
-public/images/breath-landscape.webp
+styles/globals.css    토큰과 스타일
+public/media/         조명 사진, 작동 영상
+hardware/lamp_full/   아두이노 코드
+bridge.py             아두이노 ↔ Supabase 브리지
 ```
 
-## product.ts
-
-```ts
-export const PRODUCT = {
-  name: 'BREATH',
-  concept: '숨의 흔적',
-  description: '보이지 않는 숨이 공간에 남기는 흔적',
-};
-export const DEVICE_ID = 'lamp-01';
-export const SENSOR_MIN = 0;
-export const SENSOR_MAX = 100;
-export const MAX_POINTS = 60;
-```
-
-`DEVICE_ID`와 기존 데이터 필드는 배포된 ESP32 설정에 맞춰 유지한다. `value`는 DHT22의 상대 습도 퍼센트다.
-
-## Supabase
-
-기존 연결 구조와 변수 이름을 유지한다. `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`가 있으면 우선 사용하고, 없으면 수업용 상단 상수를 사용한다. service role 키는 사용하지 않는다.
-
-### 테이블 계약
+## Supabase 테이블
 
 ```sql
 create table sensor_readings (
@@ -63,26 +44,17 @@ create table device_state (
 );
 ```
 
-테이블 이름과 필드는 변경하지 않는다.
+- `sensor_readings`: `device_id = 'lamp-01'`은 습도(%), `'lamp-01-level'`은 볕 레벨(%)
+- `device_state`: `device_id = 'lamp-01'` 한 줄, `led_on` = 조명 전원
+- 두 테이블 모두 Realtime을 켜고, anon 키로 읽기와 `sensor_readings` 삽입, `device_state` 수정이 가능해야 한다.
+- 빌드 환경 변수: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (GitHub 저장소 Secrets)
 
-### lib/device.ts 공개 함수
+## 아두이노 출력
 
-```ts
-type Reading = { value: number; created_at: string };
-type Status = 'disconnected' | 'connecting' | 'connected' | 'error';
+1초마다 사람이 읽는 상태 줄과 함께 아래 줄을 보낸다.
 
-connectSensor(opts: {
-  onInit: (rows: Reading[]) => void;
-  onReading: (row: Reading) => void;
-  onStatus: (s: Status) => void;
-}): Promise<void>;
-disconnectSensor(): Promise<void>;
-setLedPower(on: boolean): Promise<boolean>;
-loadPower(): Promise<boolean>;
+```text
+DATA,습도,온도,레벨%,LED밝기,전원(1/0),패널1%,패널2%,패널3%,패널4%
 ```
 
-최근 `MAX_POINTS`개를 오래된 순으로 반환하고 `sensor_readings` INSERT를 `device_id` 필터로 구독한다.
-
-## 데모 모드
-
-Supabase URL이 비어 있거나 `<project>`를 포함하면 데모 모드다. 자동 사인파 대신 0부터 100까지의 범위를 가진 슬라이더를 사용한다. 슬라이더 값은 실제 `Reading`과 같은 형태로 `readings`에 추가되어 유리, 수치, 추이 차트를 동시에 갱신한다.
+명령: `n` 켜기, `f` 끄기 (나머지 키는 `hardware/lamp_full/lamp_full.ino` 참고)

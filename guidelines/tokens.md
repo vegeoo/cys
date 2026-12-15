@@ -1,53 +1,78 @@
-# Tokens
+# 볕 BYEOT 디자인 토큰
 
-모든 색, 크기, 간격과 전환 시간은 `styles/globals.css`의 CSS 변수로 정의한다.
+모든 색, 글꼴, 간격, 모서리, 움직임은 `styles/globals.css`의 CSS 변수로만 정의한다. 컴포넌트 안에 색이나 글꼴을 직접 쓰지 않는다. 웹사이트의 '디자인 시스템' 섹션은 `src/designTokens.ts`로 같은 값을 보여 준다.
 
-## Color
+## 색
 
-| 토큰 | 값 | 용도 |
-| --- | --- | --- |
-| `--sage-deep` | #26382f | 가장 어두운 자연색, 본문 대비 |
-| `--sage` | #708779 | 상태, 슬라이더, 식생 색 |
-| `--sage-soft` | #a9b8ad | 보조 정보 |
-| `--mist` | #d8ddd8 | 유리 김, 흐린 텍스트 |
-| `--ivory` | #f3f0e7 | 제목, 주요 정보 |
-| `--glass` | rgba(232, 237, 232, .2) | 기본 유리막 |
-| `--glass-fog` | rgba(232, 237, 232, .82) | 최대 결로 |
-| `--reflection` | rgba(255, 255, 255, .32) | 유리 반사광 |
-| `--status-on` | #dcebdc | 연결됨 |
-| `--danger` | #ffd4c8 | 오류 |
+조명의 재료(젖빛 아크릴, 그린 아크릴, 알루미늄)와 무드보드의 흐린 초록에서 가져왔다.
 
-자연광 그라데이션, Canvas 안개와 물방울 RGB도 `--shade-*`, `--reflection-*`, `--fog-rgb`, `--drop-*-rgb`, `--clear-rgb` 토큰으로 정의한다. 컴포넌트 안에 색을 직접 쓰지 않는다.
-
-## Type
-
-- 메인 폰트 Pretendard 400, 500, 600
-- 디스플레이 폰트 Rising CHAI 800, 사용할 수 없으면 Pretendard 600
-- 수치는 tabular-nums
-
-| 이름 | 크기 | 굵기 | 용도 |
+| 이름 | 토큰 | 값 | 용도 |
 | --- | --- | --- | --- |
-| display | clamp(44px, 9vw, 112px) | 800 | BREATH |
-| concept | clamp(18px, 2.4vw, 30px) | 500 | 숨의 흔적 |
-| quote | clamp(14px, 1.6vw, 18px) | 400 | 작품 문장 |
-| value | clamp(38px, 6vw, 72px) | 500 | 현재 습도 |
-| label | 13px | 500 | 상태, 컨트롤 |
-| caption | 12px | 400 | 보조 정보 |
+| Mist | `--mist` | #E6E9E3 | 바탕, 흐린 날의 젖빛 공기 |
+| Frost | `--frost` | #F6F7F3 | 젖빛 아크릴 패널, 버튼 글자 |
+| Fog | `--fog` | #D3D9CF | 보조 면 |
+| Sage | `--sage` | #A3B094 | 보조 그래픽, 간격 막대, 인용선 |
+| Leaf | `--leaf` | #6F8F52 | 괄호 키워드, 슬라이더, 패널 막대 |
+| Moss | `--moss` | #3E5233 | 강조 글자, 포커스, 버튼 hover |
+| Glow | `--glow` | #A6D47A | 그린 아크릴을 지난 LED 빛 |
+| Alloy | `--alloy` | #B7BCBF | 알루미늄 프로파일 |
+| Ink | `--ink` | #262A24 | 본문 글자, 버튼 |
+| Ink soft | `--ink-soft` | #5D6458 | 보조 글자 |
+| Olive | `--olive` | #3F4134 | 꺼짐 상태 바탕 |
+| Olive text | `--olive-text` | #E4E6DC | 꺼짐 상태 글자 |
+| Olive soft | `--olive-soft` | #A9AB98 | 꺼짐 상태 보조 글자 |
 
-## Spacing
+투명도가 필요한 경우 위 색에서 파생한 토큰만 쓴다: `--frost-glass`, `--frost-veil`, `--olive-glass`, `--glow-rgb`, `--leaf-shadow-rgb`, `--ink-rgb`, `--frost-rgb`.
 
-`--space-1` 4, `--space-2` 8, `--space-3` 12, `--space-4` 16, `--space-6` 24, `--space-8` 32, `--space-12` 48, `--space-16` 64
+### 상태별 역할 토큰
 
-## Motion
+| 토큰 | 켜짐 | 꺼짐 |
+| --- | --- | --- |
+| `--bg` | Mist | Olive |
+| `--text` | Ink | Olive text |
+| `--text-soft` | Ink soft | Olive soft |
+| `--accent` | Moss | Olive text |
+| `--glass` | Frost glass | Olive glass |
+| `--light` | LED 밝기 / 255 (최소 0.06) | 0 |
+
+## 글꼴
+
+| 이름 | 글꼴 | 크기 | 용도 |
+| --- | --- | --- | --- |
+| Hero | Noto Serif KR 300 | clamp(140px, 23vw, 300px) | 제품명 '볕' |
+| Title | Noto Serif KR 300 | clamp(38px, 5.4vw, 64px) | 섹션 제목 |
+| Keyword | Noto Serif KR 300 | clamp(52px, 8vw, 104px) | (감지) (볕) (환기) |
+| Heading | Noto Serif KR 500 | 28px | 상태, 장면 이름 |
+| Lead | Noto Serif KR 400 | 21px | 상태 문장, 태그라인 |
+| Body | Pretendard 400 | 16px | 본문 |
+| Caption | Pretendard 400 | 12–14px | 라벨, 보조 정보 |
+
+- 수치는 `font-variant-numeric: tabular-nums`
+- 영문 대문자 라벨을 쓰지 않는다.
+
+## 간격
+
+`--space-1` 4, `--space-2` 8, `--space-3` 12, `--space-4` 16, `--space-6` 24, `--space-8` 32, `--space-12` 48, `--space-16` 64, `--space-24` 96
+
+## 모서리
 
 | 토큰 | 값 | 용도 |
 | --- | --- | --- |
-| `--ease-glass` | cubic-bezier(.22, .61, .36, 1) | 김 서림과 맑아짐 |
-| `--duration-glass` | 1600ms | 유리 상태 변화 |
-| `--duration-control` | 180ms | 버튼과 컨트롤 |
+| `--radius-panel` | 3px | 아크릴 패널, 사진, 색 견본 |
+| `--radius-pill` | 999px | 젖빛 유리 컨트롤, 버튼 |
 
-## Breakpoint
+## 움직임 (하드웨어와 같은 값)
 
-- 768px 미만은 정보와 컨트롤을 세로 배치한다.
-- 768px 이상은 작품 정보 좌상단, 습도와 상태 우상단, 컨트롤 하단에 배치한다.
-- 전체 화면 최소 높이는 100svh이고 375px에서 가로 스크롤이 없어야 한다.
+| 토큰 | 값 | 하드웨어 대응 |
+| --- | --- | --- |
+| `--duration-light` | 2000ms | LED 페이드 시간 `FADE_TIME` |
+| `--ease-light` | cubic-bezier(.45, 0, .55, 1) | LED 페이드의 S자 곡선 |
+| `--ease-panel` | linear | 서보의 일정한 회전 속도 |
+| 패널 시간 | 열림 100%당 3500ms, 패널 1→4 차례로 | `MAX_OPEN_MS`, 한 번에 한 장씩 |
+| `--duration-control` | 180ms | 버튼, 메뉴 반응 |
+
+## 반응형
+
+- 900px 미만: 히어로와 섹션 머리를 세로로 쌓는다.
+- 560px 미만: 키워드, 상태, 사진, 사양을 한 줄로 쌓고 조명 그래픽을 72%로 줄인다.
+- 375px에서 가로 스크롤이 없어야 한다.

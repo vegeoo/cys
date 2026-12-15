@@ -1,10 +1,13 @@
 {
-  "description": "Explore Statistics Korea data on marriage immigrants by region with search, trend and ranking charts, and normalized comparisons across cities, counties, and districts.",
+  "description": "볕 BYEOT: 습도가 오르면 빛을 밝히고 네 장의 패널을 여는 조명. 컨셉, 사용 장면, 사양과 실시간 조명 상태를 보여 줘요.",
   "robots": {
     "index": false
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
+  },
+  "icons": {
+    "icon": "/cys/favicon.svg"
   }
 }
