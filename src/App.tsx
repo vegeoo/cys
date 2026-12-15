@@ -10,8 +10,6 @@ import { HW } from "./lib/lamp"
 import { useLamp } from "./lib/useLamp"
 import { PRODUCT, SCENARIOS, SPECS, STATES } from "./product"
 
-const media = (file: string) => `${import.meta.env.BASE_URL}media/${file}`
-
 const STATE_FIGURES: Record<string, { panels: number[]; light: number; power: boolean }> = {
   off: { panels: [0, 0, 0, 0], light: 0, power: false },
   idle: { panels: [0, 0, 0, 0], light: 0.06, power: true },
@@ -123,29 +121,6 @@ export default function App() {
               )
             })}
           </ol>
-
-          <div className="gallery">
-            <figure className="shot is-video">
-              <video
-                src={media("lamp-demo.mp4")}
-                poster={media("lamp-demo-poster.jpg")}
-                muted
-                loop
-                playsInline
-                autoPlay
-                aria-label="볕 조명이 습기에 반응해 패널을 여는 영상"
-              />
-              <figcaption className="shot-tag glass">작동 영상</figcaption>
-            </figure>
-            <figure className="shot">
-              <img src={media("lamp-closed.jpg")} alt="패널이 닫힌 볕 조명" loading="lazy" />
-              <figcaption className="shot-tag glass">닫힘</figcaption>
-            </figure>
-            <figure className="shot">
-              <img src={media("lamp-open.jpg")} alt="패널이 열린 볕 조명" loading="lazy" />
-              <figcaption className="shot-tag glass">열림</figcaption>
-            </figure>
-          </div>
         </section>
 
         <section id="scenes" className="section wrap">

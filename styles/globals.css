@@ -850,35 +850,6 @@
 
   .station-line { color: var(--text-soft); font-size: var(--text-sm); }
 
-  /* 사진과 영상 */
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-4);
-    margin-top: var(--space-16);
-  }
-
-  .shot { position: relative; }
-
-  .shot img,
-  .shot video {
-    display: block;
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    border-radius: var(--radius-panel);
-    background: var(--fog);
-  }
-
-  .shot-tag {
-    position: absolute;
-    left: var(--space-3);
-    bottom: var(--space-3);
-    padding: var(--space-1) var(--space-4);
-    font-size: var(--text-sm);
-    color: var(--ink);
-  }
-
   /* 장면: 거친 질감의 흐린 색면 위 괄호 글자 */
   .scenes {
     display: grid;
@@ -1084,9 +1055,6 @@
     .tile { grid-template-rows: 160px auto auto auto; }
     .track { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-12); }
     .track::before { display: none; }
-    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .shot.is-video { grid-column: 1 / -1; }
-    .shot.is-video video { aspect-ratio: 4 / 5; }
     .scenes { grid-template-columns: minmax(0, 1fr); }
     .scene { min-height: 300px; }
     .spec-layout { grid-template-columns: minmax(0, 1fr); }
@@ -1110,7 +1078,6 @@
     .wrap { width: calc(100% - var(--space-8)); }
     .section { padding-block: var(--space-16); }
     .track { grid-template-columns: minmax(0, 1fr); }
-    .gallery { grid-template-columns: minmax(0, 1fr); }
     .specs { grid-template-columns: minmax(0, 1fr); }
     .specs dd { padding-top: 0; border-top: 0; }
     .type-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
