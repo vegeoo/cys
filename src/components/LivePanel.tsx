@@ -78,22 +78,6 @@ export default function LivePanel({ lamp }: { lamp: LampController }) {
 
       <PanelBars panels={state.panels} />
 
-      {source === "demo" && (
-        <label className="slider">
-          <span className="slider-row">
-            <span>습도 바꿔 보기</span>
-            <span>{lamp.demoHumidity}%</span>
-          </span>
-          <input
-            type="range"
-            min={30}
-            max={95}
-            value={lamp.demoHumidity}
-            onChange={(event) => lamp.setDemoHumidity(Number(event.target.value))}
-          />
-        </label>
-      )}
-
       <div className="controls">
         <button type="button" className="button" onClick={lamp.togglePower}>
           {state.power ? "조명 끄기" : "조명 켜기"}

@@ -1,11 +1,14 @@
 import type { CSSProperties } from "react"
 import Atmosphere from "./components/Atmosphere"
+import BreathButton from "./components/BreathButton"
+import KeywordTiles from "./components/KeywordTiles"
+import LampDrawing from "./components/LampDrawing"
 import LampFigure from "./components/LampFigure"
 import LivePanel from "./components/LivePanel"
 import { COLOR_TOKENS, SPACE_TOKENS, TYPE_TOKENS } from "./designTokens"
 import { HW } from "./lib/lamp"
 import { useLamp } from "./lib/useLamp"
-import { KEYWORDS, PRODUCT, SCENARIOS, SPECS, STATES } from "./product"
+import { PRODUCT, SCENARIOS, SPECS, STATES } from "./product"
 
 const media = (file: string) => `${import.meta.env.BASE_URL}media/${file}`
 
@@ -29,12 +32,6 @@ export default function App() {
         ? "humid"
         : "idle"
 
-  const liveValue = {
-    sense: state.humidity === null ? "–" : `${Math.round(state.humidity)}%`,
-    light: `${Math.round(light * (state.power ? 100 : 0))}%`,
-    air: `${Math.round((state.panels.reduce((a, b) => a + b, 0) / 4) * 100)}%`,
-  } as const
-
   return (
     <div
       className="page"
@@ -55,26 +52,39 @@ export default function App() {
       </nav>
 
       <div className="content">
-        <header id="top" className="hero wrap">
-          <div className="hero-text">
-            <h1 className="hero-name">
+        {/* 첫 화면: 직접 숨을 불어 조명을 움직여 보는 곳 */}
+        <header id="top" className="stage">
+          <div className="stage-copy">
+            <h1 className="stage-name">
               {PRODUCT.name}
-              <span className="hero-latin">{PRODUCT.latin}</span>
+              <span className="stage-latin">{PRODUCT.latin}</span>
             </h1>
-            <p className="hero-tagline">{PRODUCT.tagline}</p>
-            <p className="hero-summary">{PRODUCT.summary}</p>
+            <p className="stage-tagline">{PRODUCT.tagline}</p>
           </div>
 
-          <div className="hero-stage">
+          <div className="stage-lamp">
             <LampFigure
               panels={state.panels}
-              label={`조명 그래픽: 밝기 ${Math.round(light * 100)}%, 패널 열림 ${liveValue.air}`}
+              label={`조명 그래픽: 빛 ${Math.round(light * 100)}%`}
             />
+            {lamp.source === "demo" ? (
+              <BreathButton
+                humidity={lamp.demoHumidity}
+                active={lamp.breathing}
+                onChange={lamp.setBreathing}
+              />
+            ) : (
+              <p className="stage-hint">실제 조명의 센서에 숨을 불어 보세요</p>
+            )}
           </div>
 
-          <div className="hero-live">
+          <div className="stage-live">
             <LivePanel lamp={lamp} />
           </div>
+
+          <a className="scroll-cue" href="#concept" aria-label="아래로 이동해 제품 소개 보기">
+            <span />
+          </a>
         </header>
 
         <section id="concept" className="section wrap">
@@ -82,16 +92,7 @@ export default function App() {
             <h2 className="section-title">{PRODUCT.conceptTitle}</h2>
             <p className="section-lead">{PRODUCT.conceptLine}</p>
           </div>
-
-          {KEYWORDS.map((keyword) => (
-            <article className="keyword" key={keyword.id}>
-              <h3 className="keyword-word">({keyword.name})</h3>
-              <p className="keyword-line">{keyword.line}</p>
-              <p className="keyword-live" aria-label={`지금 ${keyword.name} 값`}>
-                {liveValue[keyword.id]}
-              </p>
-            </article>
-          ))}
+          <KeywordTiles state={state} light={light} />
         </section>
 
         <section id="states" className="section wrap">
@@ -99,39 +100,32 @@ export default function App() {
             <h2 className="section-title">조명이 바뀌면, 화면도</h2>
           </div>
 
-          <div className="states">
+          <ol className="track">
             {STATES.map((item) => {
               const figure = STATE_FIGURES[item.id]
               const isNow = currentState === item.id
               return (
-                <article className="state" key={item.id} aria-current={isNow}>
+                <li className="station" key={item.id} aria-current={isNow}>
                   <div
-                    className="state-figure"
+                    className="station-figure"
                     data-power={figure.power ? "on" : "off"}
                     style={{ "--light": figure.light } as CSSProperties}
                   >
-                    <LampFigure panels={figure.panels} size={0.42} label={`${item.name} 상태의 조명`} />
+                    <LampFigure panels={figure.panels} size={0.36} label={`${item.name} 상태의 조명`} />
                   </div>
-                  <h3 className="state-name">
+                  <span className="station-dot" />
+                  <h3 className="station-name">
                     {item.name}
-                    {isNow && <span className="state-now">지금</span>}
+                    {isNow && <span className="station-now">지금</span>}
                   </h3>
-                  <p>{item.line}</p>
-                </article>
+                  <p className="station-line">{item.line}</p>
+                </li>
               )
             })}
-          </div>
+          </ol>
 
-          <div className="photos">
-            <figure className="photo">
-              <img src={media("lamp-closed.jpg")} alt="패널이 닫힌 볕 조명" loading="lazy" />
-              <figcaption>닫힘</figcaption>
-            </figure>
-            <figure className="photo">
-              <img src={media("lamp-open.jpg")} alt="패널이 열린 볕 조명" loading="lazy" />
-              <figcaption>열림</figcaption>
-            </figure>
-            <figure className="photo">
+          <div className="gallery">
+            <figure className="shot is-video">
               <video
                 src={media("lamp-demo.mp4")}
                 poster={media("lamp-demo-poster.jpg")}
@@ -141,7 +135,15 @@ export default function App() {
                 autoPlay
                 aria-label="볕 조명이 습기에 반응해 패널을 여는 영상"
               />
-              <figcaption>작동 영상</figcaption>
+              <figcaption className="shot-tag glass">작동 영상</figcaption>
+            </figure>
+            <figure className="shot">
+              <img src={media("lamp-closed.jpg")} alt="패널이 닫힌 볕 조명" loading="lazy" />
+              <figcaption className="shot-tag glass">닫힘</figcaption>
+            </figure>
+            <figure className="shot">
+              <img src={media("lamp-open.jpg")} alt="패널이 열린 볕 조명" loading="lazy" />
+              <figcaption className="shot-tag glass">열림</figcaption>
             </figure>
           </div>
         </section>
@@ -151,10 +153,19 @@ export default function App() {
             <h2 className="section-title">이런 순간에</h2>
           </div>
           <div className="scenes">
-            {SCENARIOS.map((scene) => (
-              <article className="scene" key={scene.place}>
-                <h3 className="scene-place">{scene.place}</h3>
-                <p>{scene.line}</p>
+            {SCENARIOS.map((scene, i) => (
+              <article className={`scene is-${i + 1}`} key={scene.place}>
+                <span className="scene-mark" aria-hidden="true">
+                  ({scene.mark})
+                </span>
+                <div className="scene-body">
+                  <p className="scene-meta">
+                    {scene.time}
+                    <span>습도 {scene.humidity}%</span>
+                  </p>
+                  <h3 className="scene-place">{scene.place}</h3>
+                  <p>{scene.line}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -164,14 +175,17 @@ export default function App() {
           <div className="section-head">
             <h2 className="section-title">사양</h2>
           </div>
-          <dl className="specs">
-            {SPECS.map((spec) => (
-              <div key={spec.label} style={{ display: "contents" }}>
-                <dt>{spec.label}</dt>
-                <dd>{spec.value || "측정 예정"}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="spec-layout">
+            <LampDrawing />
+            <dl className="specs">
+              {SPECS.map((spec) => (
+                <div key={spec.label} style={{ display: "contents" }}>
+                  <dt>{spec.label}</dt>
+                  <dd>{spec.value || "측정 예정"}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
 
         <section id="design" className="section wrap">
@@ -193,37 +207,39 @@ export default function App() {
             </div>
           </div>
 
-          <div className="ds-block">
-            <h3 className="ds-title">글꼴</h3>
-            {TYPE_TOKENS.map((type) => (
-              <div className="type-row" key={type.name}>
-                <p className="type-meta">
-                  {type.name}
-                  <br />
-                  {type.font}, {type.size}
-                </p>
-                <p
-                  style={{
-                    fontFamily: type.serif ? "var(--font-serif)" : "var(--font-sans)",
-                    fontSize: `${type.px}px`,
-                    fontWeight: type.font.includes("300") ? 300 : type.font.includes("500") ? 500 : 400,
-                    lineHeight: 1.3,
-                  }}
-                >
-                  {type.sample}
-                </p>
-              </div>
-            ))}
-          </div>
+          <div className="ds-grid">
+            <div className="ds-block">
+              <h3 className="ds-title">글꼴</h3>
+              {TYPE_TOKENS.map((type) => (
+                <div className="type-row" key={type.name}>
+                  <p className="type-meta">
+                    {type.name}
+                    <br />
+                    {type.font}, {type.size}
+                  </p>
+                  <p
+                    style={{
+                      fontFamily: type.serif ? "var(--font-serif)" : "var(--font-sans)",
+                      fontSize: `${type.px}px`,
+                      fontWeight: type.font.includes("300") ? 300 : type.font.includes("500") ? 500 : 400,
+                      lineHeight: 1.3,
+                    }}
+                  >
+                    {type.sample}
+                  </p>
+                </div>
+              ))}
+            </div>
 
-          <div className="ds-block">
-            <h3 className="ds-title">간격</h3>
-            {SPACE_TOKENS.map((space) => (
-              <div className="space-row" key={space}>
-                <span style={{ width: "3em" }}>{space}px</span>
-                <span className="space-bar" style={{ width: `${space}px` }} />
-              </div>
-            ))}
+            <div className="ds-block">
+              <h3 className="ds-title">간격</h3>
+              {SPACE_TOKENS.map((space) => (
+                <div className="space-row" key={space}>
+                  <span style={{ width: "3em" }}>{space}px</span>
+                  <span className="space-bar" style={{ width: `${space}px` }} />
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 

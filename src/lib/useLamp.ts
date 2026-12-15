@@ -19,6 +19,8 @@ export type LampController = {
   autoClosed: boolean
   demoHumidity: number
   setDemoHumidity: (value: number) => void
+  breathing: boolean
+  setBreathing: (on: boolean) => void
   setSource: (source: Source) => void
   togglePower: () => void
 }
@@ -33,6 +35,7 @@ export function useLamp(): LampController {
   const [demoPower, setDemoPower] = useState(true)
   const [autoClosed, setAutoClosed] = useState(false)
   const openSince = useRef<number | null>(null)
+  const [breathing, setBreathing] = useState(false)
   const closedAtHumidity = useRef(0)
 
   // 실시간(클라우드) 값
@@ -67,6 +70,27 @@ export function useLamp(): LampController {
     }, HW.holdMs)
     return () => window.clearTimeout(timer)
   }, [source, demoHumidity, demoPower, autoClosed])
+
+  // 데모: 누르고 있으면 숨처럼 습도가 오르고, 떼면 천천히 돌아온다
+  useEffect(() => {
+    if (source !== "demo") return
+    const timer = window.setInterval(
+      () => {
+        setDemoHumidityState((current) => {
+          if (breathing) return Math.min(95, current + 1)
+          if (current > DEMO_BASE_HUMIDITY) return current - 1
+          return current
+        })
+      },
+      breathing ? 70 : 260,
+    )
+    return () => window.clearInterval(timer)
+  }, [source, breathing])
+
+  // 닫힌 뒤 새로 숨을 불면 다시 열림
+  useEffect(() => {
+    if (breathing && autoClosed && demoHumidity - closedAtHumidity.current >= 3) setAutoClosed(false)
+  }, [breathing, autoClosed, demoHumidity])
 
   const setDemoHumidity = (value: number) => {
     // 닫힌 뒤 습도가 3% 이상 더 오르면 (새 입김) 다시 열림
@@ -161,6 +185,8 @@ export function useLamp(): LampController {
     autoClosed: source === "demo" && autoClosed,
     demoHumidity,
     setDemoHumidity,
+    breathing,
+    setBreathing,
     setSource: (next) => void setSource(next),
     togglePower: () => void togglePower(),
   }

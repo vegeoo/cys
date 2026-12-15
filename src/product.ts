@@ -28,9 +28,9 @@ export const STATES = [
 ] as const
 
 export const SCENARIOS = [
-  { place: "장마철 원룸", line: "사흘째 비 오는 저녁, 방이 눅눅해지면 볕이 열려요." },
-  { place: "샤워 후 욕실 앞", line: "습한 공기가 밀려오면 잠시 환해졌다 닫혀요." },
-  { place: "빨래 말리는 방", line: "열린 패널이 창문을 열 때라고 알려 줘요." },
+  { mark: "장마", place: "장마철 원룸", time: "비 오는 저녁", humidity: 78, line: "방이 눅눅해지면 볕이 천천히 열려요." },
+  { mark: "샤워", place: "샤워 후 욕실 앞", time: "아침 7시", humidity: 90, line: "습한 공기가 밀려오면 잠시 환해졌다 닫혀요." },
+  { mark: "빨래", place: "빨래 말리는 방", time: "밤 11시", humidity: 70, line: "열린 패널이 창문을 열 때라고 알려 줘요." },
 ] as const
 
 // 실제 하드웨어 사양 (모르는 값은 빈 문자열 → '측정 예정')
