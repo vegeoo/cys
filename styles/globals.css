@@ -258,23 +258,25 @@
   .stage-copy { grid-area: copy; align-self: end; padding-bottom: var(--space-12); }
 
   .stage-name {
+    display: grid;
+    gap: var(--space-4);
     font-family: var(--font-serif);
     font-size: var(--text-hero);
     font-weight: 300;
-    line-height: 0.9;
+    line-height: 1.15;
     letter-spacing: -0.04em;
   }
 
   .stage-latin {
     display: block;
-    margin-top: var(--space-3);
     font-size: var(--text-lg);
+    line-height: 1.4;
     letter-spacing: 0.08em;
     color: var(--text-soft);
   }
 
   .stage-tagline {
-    margin-top: var(--space-6);
+    margin-top: var(--space-8);
     font-family: var(--font-serif);
     font-size: var(--text-xl);
     font-weight: 400;
