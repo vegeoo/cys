@@ -15,7 +15,7 @@ export const COLOR_TOKENS = [
 ] as const
 
 export const TYPE_TOKENS = [
-  { name: "Hero", font: "Noto Serif KR 300", size: "140–300px", sample: "볕", serif: true, px: 72 },
+  { name: "Hero", font: "Noto Serif KR 300", size: "120–240px", sample: "볕", serif: true, px: 72 },
   { name: "Title", font: "Noto Serif KR 300", size: "38–64px", sample: "눅눅한 공간에 드는 볕", serif: true, px: 38 },
   { name: "Heading", font: "Noto Serif KR 500", size: "28px", sample: "장마철 원룸", serif: true, px: 28 },
   { name: "Lead", font: "Noto Serif KR 400", size: "21px", sample: "습기를 감지했어요.", serif: true, px: 21 },

@@ -56,7 +56,7 @@ export default function App() {
 
       <div className="content">
         <header id="top" className="hero wrap">
-          <div>
+          <div className="hero-text">
             <h1 className="hero-name">
               {PRODUCT.name}
               <span className="hero-latin">{PRODUCT.latin}</span>
@@ -70,6 +70,9 @@ export default function App() {
               panels={state.panels}
               label={`조명 그래픽: 밝기 ${Math.round(light * 100)}%, 패널 열림 ${liveValue.air}`}
             />
+          </div>
+
+          <div className="hero-live">
             <LivePanel lamp={lamp} />
           </div>
         </header>
@@ -77,10 +80,7 @@ export default function App() {
         <section id="concept" className="section wrap">
           <div className="section-head">
             <h2 className="section-title">젖은 빨래를 볕과 바람에 말리듯</h2>
-            <div>
-              <p className="section-lead">{PRODUCT.story}</p>
-              <p className="note">{PRODUCT.fictionNote}</p>
-            </div>
+            <p className="section-lead">{PRODUCT.story}</p>
           </div>
 
           {KEYWORDS.map((keyword) => (

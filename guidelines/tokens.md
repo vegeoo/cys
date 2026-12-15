@@ -39,7 +39,7 @@
 
 | 이름 | 글꼴 | 크기 | 용도 |
 | --- | --- | --- | --- |
-| Hero | Noto Serif KR 300 | clamp(140px, 23vw, 300px) | 제품명 '볕' |
+| Hero | Noto Serif KR 300 | clamp(120px, 17vw, 240px) | 제품명 '볕' |
 | Title | Noto Serif KR 300 | clamp(38px, 5.4vw, 64px) | 섹션 제목 |
 | Keyword | Noto Serif KR 300 | clamp(52px, 8vw, 104px) | (감지) (볕) (환기) |
 | Heading | Noto Serif KR 500 | 28px | 상태, 장면 이름 |
@@ -74,5 +74,5 @@
 ## 반응형
 
 - 900px 미만: 히어로와 섹션 머리를 세로로 쌓는다.
-- 560px 미만: 키워드, 상태, 사진, 사양을 한 줄로 쌓고 조명 그래픽을 72%로 줄인다.
+- 560px 미만: 키워드, 상태, 사진, 사양을 한 줄로 쌓고 조명 그래픽을 60%로 줄인다.
 - 375px에서 가로 스크롤이 없어야 한다.
