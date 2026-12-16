@@ -607,11 +607,20 @@
 
   [data-power="off"] .l-glow { opacity: 0; }
 
+  .l-panel-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
   .l-panel-hint {
     position: absolute;
     z-index: 2;
-    top: 38%;
-    left: 50%;
+    top: 50%;
+    left: var(--panel-hint-x, 50%);
     width: max-content;
     padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-panel);

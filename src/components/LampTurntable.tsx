@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react"
+import { useLayoutEffect, useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react"
 import { usePanelTiming } from "../lib/useLamp"
 
 type Props = {
@@ -32,6 +32,40 @@ export default function LampTurntable({ panels, active, onOpen, onBreath, label 
   const timing = usePanelTiming(panels)
   const holdTimer = useRef<number | null>(null)
   const holding = useRef(false)
+  const lampRef = useRef<HTMLDivElement>(null)
+  const hintRef = useRef<HTMLSpanElement>(null)
+  const panelCenters = useRef<(HTMLSpanElement | null)[]>([])
+
+  useLayoutEffect(() => {
+    const lamp = lampRef.current
+    const hint = hintRef.current
+    const panelCenter = panelCenters.current[active]
+    if (!lamp || !hint || !panelCenter) return
+
+    let frame = 0
+    let previous = ""
+    const placeHint = () => {
+      frame = 0
+      const left = panelCenter.getBoundingClientRect().left - lamp.getBoundingClientRect().left
+      const position = `${left.toFixed(2)}px`
+      if (position !== previous) {
+        hint.style.setProperty("--panel-hint-x", position)
+        previous = position
+      }
+      if (lamp.matches(":hover, :focus-visible")) frame = requestAnimationFrame(placeHint)
+    }
+    const refresh = () => {
+      if (!frame) frame = requestAnimationFrame(placeHint)
+    }
+    placeHint()
+    lamp.addEventListener("pointerenter", refresh)
+    lamp.addEventListener("focus", refresh)
+    return () => {
+      cancelAnimationFrame(frame)
+      lamp.removeEventListener("pointerenter", refresh)
+      lamp.removeEventListener("focus", refresh)
+    }
+  }, [active])
 
   const start = () => {
     holding.current = false
@@ -78,6 +112,7 @@ export default function LampTurntable({ panels, active, onOpen, onBreath, label 
 
   return (
     <div
+      ref={lampRef}
       className="lamp3d"
       role="button"
       tabIndex={0}
@@ -122,6 +157,7 @@ export default function LampTurntable({ panels, active, onOpen, onBreath, label 
                 } as CSSProperties
               }
             >
+              <span className="l-panel-center" ref={(node) => { panelCenters.current[i] = node }} />
               <img className="l-tex" src={PANEL_TEXTURES[i % 2]} alt="" draggable={false} />
               <span className="l-panel-light" />
               <span className="l-shade" />
@@ -136,7 +172,7 @@ export default function LampTurntable({ panels, active, onOpen, onBreath, label 
         ))}
         <FrameProfile part="base" />
       </div>
-      <span className="l-panel-hint" aria-hidden="true">Click the panel</span>
+      <span ref={hintRef} className="l-panel-hint" aria-hidden="true">Click the panel</span>
     </div>
   )
 }
