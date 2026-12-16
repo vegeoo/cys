@@ -623,9 +623,9 @@
 
   /* ---------- 상세정보 ---------- */
   .deck {
-    --card-w: 288px;
-    --deck-gutter: var(--space-12);
-    --ticket-radius: 14px;
+    --folio-black: #080808;
+    --folio-paper: #dedbd2;
+    --folio-white: #fff;
     position: fixed;
     inset: 0;
     z-index: 10;
@@ -649,181 +649,144 @@
   .deck-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(var(--fog-rgb), 0.45);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    cursor: default;
-    animation: fade-in 400ms var(--ease-light) both;
+    background: var(--folio-black);
   }
-
-  [data-power="off"] .deck-backdrop { background: rgba(var(--olive-rgb), 0.5); }
-
-  @keyframes fade-in { from { opacity: 0; } }
 
   .deck-shell {
     position: relative;
+    width: min(900px, calc(100vw - 20px), calc((100svh - 64px) * 0.8));
+  }
+
+  .folio-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    color: var(--folio-white);
+    font-size: var(--text-sm);
+  }
+
+  .folio-credit { color: #d0cdc6; }
+
+  .deck-close {
+    display: grid;
+    flex: 0 0 44px;
+    min-height: 44px;
+    place-items: center;
+    color: var(--folio-white);
+  }
+
+  .deck-close:hover { background: #252525; }
+  .deck-close:focus-visible { outline-color: var(--folio-white); outline-offset: -2px; }
+
+  .folio-page {
+    box-sizing: border-box;
+    aspect-ratio: 4 / 5;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    max-width: 100%;
+    grid-template-rows: repeat(var(--panels), minmax(0, 1fr));
+    gap: 3.7%;
+    padding: 3% 3.7%;
+    background: var(--folio-paper);
+    container-type: inline-size;
+  }
+
+  .folio-panel {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-width: 0;
+    min-height: 0;
+    isolation: isolate;
+    background: #353431;
+    color: var(--folio-white);
+  }
+
+  .folio-media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .folio-media[data-missing] {
+    background: linear-gradient(135deg, #77746d, #363430);
+  }
+
+  .folio-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 48%;
+    filter: grayscale(1) contrast(0.9);
+  }
+
+  .folio-panel--rain img,
+  .folio-panel--steam img,
+  .folio-panel--bloom img { object-position: center 42%; }
+
+  .folio-caption {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    gap: 3px;
+    padding: clamp(5px, 1.8cqw, 16px);
+    background: linear-gradient(0deg, rgba(8, 8, 8, 0.92), rgba(8, 8, 8, 0.72));
+    font-size: var(--text-sm);
+    line-height: 1.18;
+  }
+
+  .folio-caption::before {
+    position: absolute;
+    inset: auto 0 100%;
+    height: 24px;
+    content: "";
+    background: linear-gradient(transparent, rgba(8, 8, 8, 0.72));
     pointer-events: none;
   }
 
-  .deck-close {
-    z-index: 1;
-    display: grid;
-    width: 44px;
-    height: 44px;
-    margin-inline-end: var(--deck-gutter);
-    place-items: center;
-    justify-self: end;
-    border: 1px solid var(--ink-soft);
-    border-radius: 50%;
-    background: var(--frost);
-    color: var(--ink);
-    pointer-events: auto;
-    transition: background-color var(--duration-control), color var(--duration-control);
-  }
-
-  .deck-close:hover { background: var(--ink); color: var(--frost); }
-
-  .deck-row {
-    position: relative;
+  .folio-heading {
     display: flex;
-    gap: var(--space-6);
-    max-width: 100vw;
-    padding: var(--space-2) var(--deck-gutter) var(--space-8);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    pointer-events: auto;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
   }
 
-  .ticket {
-    position: relative;
-    display: grid;
-    flex: 0 0 var(--card-w);
-    grid-template-rows: 27% 24px minmax(0, 1fr);
-    height: min(560px, 80svh, calc(100svh - 100px));
-    color: var(--ink);
-    font-family: var(--font-display);
-    scroll-snap-align: center;
-    animation: ticket-out 620ms var(--ease-light) both;
-    animation-delay: calc(var(--i) * 70ms);
-  }
-
-  @keyframes ticket-out {
-    from {
-      opacity: 0;
-      transform: translateX(calc(-13vw - var(--i) * (var(--card-w) + var(--space-6)) * 0.6)) scale(0.6);
-    }
-  }
-
-  .ticket-top,
-  .ticket-body {
-    border-radius: var(--ticket-radius);
-    background: var(--frost);
-  }
-
-  .ticket-top {
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-  }
-
-  .ticket-bar {
-    margin-inline: calc(var(--space-3) * -1 - 2px);
-    border-radius: var(--space-3);
-    background: var(--frost);
-  }
-
-  .ticket-body {
-    min-height: 0;
-    min-width: 0;
-    padding: var(--space-8) var(--space-6) var(--space-6);
-    overflow: auto;
-    overscroll-behavior: contain;
-    font-size: var(--text-sm);
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-  }
-
-  .ticket-body h2 {
-    font-size: 19px;
+  .folio-heading h2 {
+    font-size: clamp(15px, 3.2cqw, 24px);
+    line-height: 1.1;
     font-weight: 700;
     letter-spacing: -0.02em;
-    line-height: 1.35;
   }
 
-  .ticket-text,
-  .ticket-rows { margin-top: var(--space-4); }
+  .folio-reading { font-variant-numeric: tabular-nums; }
 
-  .ticket-reading {
-    margin-top: var(--space-6);
-    color: var(--moss);
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .ticket-rows > div {
+  .folio-text dl,
+  .folio-text dl > div {
     display: flex;
-    justify-content: space-between;
-    gap: var(--space-3);
-    padding-block: var(--space-1);
-    border-top: 1px solid var(--fog);
+    flex-wrap: wrap;
+    gap: 2px 4px;
   }
 
-  .ticket-rows dt { color: var(--ink-soft); }
-  .ticket-rows dd { text-align: right; }
+  .folio-text dl { column-gap: 12px; }
+  .folio-text dt { font-weight: 700; }
+  .folio-wordmark { display: none; }
 
-  .ticket-sketch {
-    width: min(62%, 152px);
-    height: 86%;
-    stroke: var(--ink-soft);
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  @container (min-width: 500px) {
+    .folio-caption {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr) auto;
+      gap: var(--space-4);
+      line-height: 1.35;
+    }
+    .folio-heading { flex-direction: column; gap: var(--space-1); }
+    .folio-wordmark {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      line-height: 1;
+    }
   }
-
-  .ticket-sketch .sketch-fill { fill: var(--fog); }
-
-  .ticket-light {
-    width: min(50%, 128px);
-    aspect-ratio: 1;
-    background: radial-gradient(closest-side, rgba(var(--glow-rgb), calc(0.25 + var(--value) * 0.75)), transparent 85%);
-  }
-
-  .ticket-materials,
-  .ticket-bloom { display: flex; gap: var(--space-3); }
-
-  .ticket-materials span {
-    width: 34px;
-    aspect-ratio: 1;
-    border: 1px solid var(--fog);
-    border-radius: var(--radius-panel);
-    background: var(--frost);
-  }
-
-  .ticket-materials span:nth-child(2) { background: var(--leaf); }
-  .ticket-materials span:nth-child(3) { background: var(--alloy); }
-
-  .ticket-bloom span {
-    position: relative;
-    width: 56px;
-    aspect-ratio: 1;
-    overflow: hidden;
-    border-radius: var(--radius-panel);
-    background: var(--fog);
-  }
-
-  .ticket-bloom span::after {
-    position: absolute;
-    inset: 0;
-    content: "";
-    background: center / cover url("/media/bloom.jpg");
-  }
-
-  .ticket-bloom span:first-child::after { filter: blur(4px); }
-  .ticket-type { font-size: 38px; font-weight: 700; }
 
   /* ---------- 세로 화면 (휴대폰, 세로 태블릿) ---------- */
   @media (max-aspect-ratio: 1/1) {
@@ -865,16 +828,6 @@
       white-space: nowrap;
     }
 
-    .deck {
-      --card-w: min(300px, 82vw);
-      --deck-gutter: calc((100vw - var(--card-w)) / 2);
-    }
-
-    .ticket { height: min(600px, 82svh, calc(100svh - 100px)); }
-
-    @keyframes ticket-out {
-      from { opacity: 0; transform: translateY(var(--space-16)) scale(0.8); }
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {

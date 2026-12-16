@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, type CSSProperties } from "react"
-import type { Category, Detail } from "../product"
+import { PRODUCT, type Category, type Detail } from "../product"
 import { HW, type LampState, type Source } from "../lib/lamp"
 
 type Props = {
@@ -10,29 +10,21 @@ type Props = {
   onClose: () => void
 }
 
-function CardVisual({ visual, brightness }: { visual: Detail["visual"]; brightness: number }) {
-  if (visual === "light") {
-    return <div className="ticket-light" style={{ "--value": brightness } as CSSProperties} />
-  }
-  if (visual === "materials") {
-    return <div className="ticket-materials"><span /><span /><span /></div>
-  }
-  if (visual === "bloom") {
-    return <div className="ticket-bloom"><span /><span /></div>
-  }
-  if (visual === "type") return <div className="ticket-type">Aa 볕</div>
-
-  const drawings = {
-    lamp: <><path d="M36 22h48l9 8H27zM30 32v36m60-36v36M27 70h66l-9 8H36z" /><path className="sketch-fill" d="M41 35h38v32H41z" /><path d="M60 40v22" /></>,
-    sensor: <><rect x="43" y="23" width="34" height="44" rx="2" className="sketch-fill" /><path d="M50 31h20m-20 6h20m-20 6h20m-20 6h20m-20 6h20M48 68v9m8-9v9m8-9v9m8-9v9" /></>,
-    panels: <><path className="sketch-fill" d="M27 36h15v34H27zM45 33l14 3v34H45zM62 29l14 7v34H62zM79 25l14 11v34H79z" /><path d="M24 70h72" /></>,
-    laundry: <><path d="M19 25q41 13 82 0" /><path className="sketch-fill" d="M29 29l24 4-4 40-24-4zM63 32l27-4 4 33-28 4z" /></>,
-    rain: <><path className="sketch-fill" d="M33 23h54v54H33z" /><path d="M60 24v52M34 50h52m-41-18-5 9m13 15-5 9m30-34-5 9m3 15-5 9" /></>,
-    steam: <><path d="M29 78h62M78 78V24H48v54m23-24h1M35 64c-13-11 12-14 0-26m-12 17c-11-10 11-14 0-24" /></>,
-    frame: <><path className="sketch-fill" d="M35 32l43-9 14 11-40 10zM35 32v36l17 12V44m0 36 40-11V34M78 23v11" /><path d="M35 68l43-10 14 11" /></>,
-    drive: <><rect x="27" y="35" width="42" height="32" rx="2" className="sketch-fill" /><circle cx="68" cy="48" r="12" /><circle cx="68" cy="48" r="5" /><path d="M68 36h23v40M22 44h5m-5 14h5" /></>,
-  }
-  return <svg className="ticket-sketch" viewBox="0 0 120 100" fill="none">{drawings[visual]}</svg>
+const photoDescriptions: Record<Detail["visual"], string> = {
+  lamp: "젖빛 소재와 천 위로 비스듬히 들어오는 햇빛",
+  sensor: "통풍구가 난 흰 온습도 센서",
+  light: "밝게 빛나는 LED 스트립",
+  panels: "겹쳐 놓은 젖빛 아크릴 판",
+  laundry: "실내 건조줄에 널어 둔 옷",
+  rain: "빗방울이 맺힌 창유리",
+  steam: "수증기로 흐려진 유리",
+  frame: "알루미늄 프로파일의 단면",
+  "led-strip": "둥글게 감아 놓은 LED 스트립",
+  drive: "서보모터와 실을 감은 실패",
+  controller: "보드와 온습도 센서를 나란히 놓은 모습",
+  materials: "젖빛 아크릴, 색 아크릴, 알루미늄 견본",
+  bloom: "젖빛 아크릴 너머로 보이는 마른 꽃",
+  type: "빛이 비스듬히 비치는 인쇄용 종이 표면",
 }
 
 export default function DetailSheet({ category, state, source, hasReadings, onClose }: Props) {
@@ -76,29 +68,46 @@ export default function DetailSheet({ category, state, source, hasReadings, onCl
     >
       <div className="deck-backdrop" aria-hidden="true" onClick={onClose} />
       <div className="deck-shell">
-        <button type="button" ref={closeRef} className="deck-close" aria-label="상세정보 닫기" onClick={onClose}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-          </svg>
-        </button>
-        <div className="deck-row" role="region" aria-label="상세정보 카드 목록" tabIndex={0}>
+        <header className="folio-header">
+          <p><span lang="en">{category.title}</span> <span className="folio-credit">/ 연출 이미지</span></p>
+          <button type="button" ref={closeRef} className="deck-close" aria-label="상세정보 닫기" onClick={onClose}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+          </button>
+        </header>
+        <div className="folio-page" style={{ "--panels": category.details.length } as CSSProperties}>
           {category.details.map(({ title, visual, body, rows, reading }, i) => (
-            <article className="ticket" key={title} style={{ "--i": i } as CSSProperties} aria-labelledby={`detail-title-${i}`}>
-              <div className="ticket-top" aria-hidden="true">
-                <CardVisual visual={visual} brightness={reading === "light" && hasReadings ? state.brightness / HW.maxBrightness : 0.5} />
+            <article className={`folio-panel folio-panel--${visual}`} key={title} aria-labelledby={`detail-title-${i}`}>
+              <div className="folio-media">
+                <img
+                  src={`${import.meta.env.BASE_URL}media/editorial/${visual}.webp`}
+                  alt={photoDescriptions[visual]}
+                  width="316"
+                  height="236"
+                  onError={(event) => {
+                    const image = event.currentTarget
+                    image.hidden = true
+                    image.parentElement?.setAttribute("data-missing", "")
+                  }}
+                />
               </div>
-              <div className="ticket-bar" aria-hidden="true" />
-              <div className="ticket-body" tabIndex={0} aria-labelledby={`detail-title-${i}`}>
-                <h2 id={`detail-title-${i}`}>{title}</h2>
-                {reading && hasReadings && readings[reading] && <p className="ticket-reading">{readings[reading]}</p>}
-                {body && <p className="ticket-text">{body}</p>}
-                {rows && (
-                  <dl className="ticket-rows">
-                    {rows.map(([name, value]) => (
-                      <div key={name}><dt>{name}</dt><dd>{value}</dd></div>
-                    ))}
-                  </dl>
-                )}
+              <div className="folio-caption">
+                <div className="folio-heading">
+                  <h2 id={`detail-title-${i}`}>{title}</h2>
+                  {reading && hasReadings && readings[reading] && <p className="folio-reading">{readings[reading]}</p>}
+                </div>
+                <div className="folio-text">
+                  {body && <p>{body}</p>}
+                  {rows && (
+                    <dl>
+                      {rows.map(([name, value]) => (
+                        <div key={name}><dt>{name}</dt><dd>{value}</dd></div>
+                      ))}
+                    </dl>
+                  )}
+                </div>
+                {i === 0 && <span className="folio-wordmark" lang="en">{PRODUCT.latin}</span>}
               </div>
             </article>
           ))}
