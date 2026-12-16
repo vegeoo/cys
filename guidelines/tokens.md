@@ -40,9 +40,10 @@
 | Title | Poppins 700 | clamp(28px, 3.6vw, 56px) | 카테고리 이름 (Concept. 등) |
 | Number | Poppins 600 | clamp(12px, 1.1vw, 16px) | 오른쪽 번호 01–04 |
 | Micro | Poppins 500–600 | 10px | 메뉴(Demo / Live / USB, On / Off), 안내 |
-| Card title | Roboto Mono 400 | 19px | 카드 제목 (SENSE 01 등) |
-| Card | Roboto Mono 400 | 12px | 카드 태그, 본문, 표 |
-| Korean | Pretendard 400–500 | 글자 크기는 위를 따름 | 한글은 위 글꼴에서 Pretendard로 표시 |
+| Readings | Poppins 400 / 700 | 14px / 18px | 온도·습도 라벨 / 값 |
+| Card title | Poppins 700 | 19px | 카드 제목 (SENSE 01 등) |
+| Card | Poppins 400 | 12px | 카드 태그, 본문, 표 |
+| Korean | Pretendard | 글자 크기와 굵기는 위를 따름 | 한글은 위 글꼴에서 Pretendard로 표시 |
 
 - 글꼴은 npm 패키지(`@fontsource/poppins`, `@fontsource/roboto-mono`, `pretendard`)로 넣어 외부 요청이 없다.
 

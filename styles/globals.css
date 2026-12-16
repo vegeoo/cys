@@ -356,15 +356,14 @@
     gap: var(--space-2);
     margin-top: var(--space-4);
     color: var(--text);
-    font-family: var(--font-kr);
+    font-family: var(--font-display);
     font-size: var(--text-sm);
     line-height: 1.35;
   }
 
   .stage-readings dd {
-    font-family: var(--font-mono);
     font-size: 18px;
-    font-weight: 600;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }
@@ -746,7 +745,7 @@
     grid-template-rows: 27% 24px 1fr;
     height: min(560px, 80svh, calc(100svh - 100px));
     color: var(--ink);
-    font-family: var(--font-mono);
+    font-family: var(--font-display);
     scroll-snap-align: center;
     /* 조명 자리(왼쪽)에서 튀어나온다 */
     animation: ticket-out 620ms var(--ease-light) both;
@@ -789,8 +788,8 @@
 
   .ticket-code {
     font-size: var(--text-card);
-    font-weight: 400;
-    letter-spacing: 0.02em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
   .ticket-meta {
