@@ -51,7 +51,7 @@ export const CATEGORIES: readonly Category[] = [
     title: "Concept",
     cards: [
       {
-        code: "BYEOT 00",
+        code: "BYEOT",
         tag: "[CONCEPT]",
         meta: "볕",
         visual: "lamp",
@@ -59,7 +59,7 @@ export const CATEGORIES: readonly Category[] = [
         foot: "SENSE / LIGHT / AIR",
       },
       {
-        code: "SENSE 01",
+        code: "SENSE",
         tag: "[감지]",
         live: "humidity",
         visual: "gauge",
@@ -67,7 +67,7 @@ export const CATEGORIES: readonly Category[] = [
         foot: "DHT22 / 2 SEC",
       },
       {
-        code: "LIGHT 02",
+        code: "LIGHT",
         tag: "[볕]",
         live: "light",
         visual: "orb",
@@ -75,7 +75,7 @@ export const CATEGORIES: readonly Category[] = [
         foot: "LED × 36 / 2000 MS",
       },
       {
-        code: "AIR 03",
+        code: "AIR",
         tag: "[환기]",
         live: "air",
         visual: "panels",
