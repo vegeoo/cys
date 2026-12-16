@@ -256,6 +256,29 @@
     transform: translate(-50%, -50%);
   }
 
+  .scroll-cue {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-1);
+    color: var(--text);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    pointer-events: none;
+    translate: -50% -50%;
+    animation: scroll-hop 1500ms ease-in-out 3;
+  }
+
+  @keyframes scroll-hop {
+    0%, 48%, 68%, 100% { transform: translateY(0); }
+    27% { transform: translateY(-8px); }
+    57% { transform: translateY(-3px); }
+  }
+
   .stage-hint {
     position: absolute;
     top: 100%;
@@ -272,10 +295,11 @@
   .stage-title {
     top: 36.5vh;
     left: 67.3vw;
-    max-width: 25vw;
+    width: 25vw;
   }
 
   .title {
+    min-block-size: 2lh;
     color: rgba(var(--text-rgb), 0.78);
     font-size: var(--text-title);
     font-weight: 700;
@@ -284,16 +308,17 @@
     animation: title-in 700ms var(--ease-light) both;
   }
 
-  .title button { font: inherit; letter-spacing: inherit; text-align: left; }
+  .title button { display: block; min-height: 44px; font: inherit; letter-spacing: inherit; text-align: left; }
 
   @keyframes title-in {
     from { opacity: 0; transform: translateX(var(--space-6)); }
   }
 
   .stage-readings {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-6);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 12rem);
+    gap: var(--space-2);
     margin-top: var(--space-4);
     color: var(--text);
     font-family: var(--font-kr);
@@ -306,6 +331,7 @@
     font-size: 18px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
   }
 
   .corner-right {
@@ -885,7 +911,7 @@
       top: auto;
       bottom: 13svh;
       left: 10vw;
-      max-width: 80vw;
+      width: 80vw;
     }
 
     .title { font-size: clamp(32px, 9vw, 56px); }
@@ -921,6 +947,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .scroll-cue { animation: none; }
+
     *, *::before, *::after {
       animation-duration: 1ms !important;
       animation-delay: 0ms !important;

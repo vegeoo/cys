@@ -33,6 +33,7 @@ export default function App() {
   const pageRef = useRef<HTMLDivElement | null>(null)
   const snapRef = useRef<HTMLDivElement | null>(null)
   const [active, setActive] = useState(0)
+  const [atStart, setAtStart] = useState(true)
   const [openCategory, setOpenCategory] = useState<number | null>(null)
 
   // 스크롤 한 화면 = 조명 90° 회전 = 다음 카테고리
@@ -44,6 +45,7 @@ export default function App() {
       const progress = Math.min(CATEGORIES.length - 1, Math.max(0, window.scrollY / step))
       pageRef.current?.style.setProperty("--p", progress.toFixed(4))
       setActive(Math.round(progress))
+      setAtStart(window.scrollY <= 8)
     }
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -133,6 +135,14 @@ export default function App() {
             onBreath={lamp.setBreathing}
             label={`${category.title} 패널. 눌러서 카드 열기, 길게 눌러 숨 불기`}
           />
+          {atStart && (
+            <div className="scroll-cue">
+              <span>scroll</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2.5v10m-4-4 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+          )}
           <p className="stage-hint">
             {lamp.source === "demo" ? "Click the panel  /  Hold to breathe" : "Click the panel"}
           </p>
