@@ -16,7 +16,7 @@ src/
   lib/device.ts       Supabase 실시간 연결
   lib/serial.ts       Web Serial(USB) 연결
   components/
-    LampTurntable.tsx 1~4면 실물 렌더 회전, 앞 패널 열림 (누르면 카드, 길게 누르면 숨 불기)
+    LampTurntable.tsx 실물 렌더 질감의 3D 조명, 스크롤 회전, 패널 열림 (누르면 카드, 길게 누르면 숨 불기)
     Cards.tsx         티켓 모양 카드
   App.tsx             화면 틀, 스크롤 → 카테고리
 styles/globals.css    토큰과 스타일

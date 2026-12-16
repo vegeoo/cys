@@ -1,13 +1,17 @@
 import { useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react"
 import { usePanelTiming } from "../lib/useLamp"
 
-// 앞 패널이 사진 안에서 차지하는 영역 (%): x, y, 너비, 높이
+// 렌더 사진 안의 영역 (%): x, y, 너비, 높이
 type Rect = readonly [number, number, number, number]
 
-export type LampFace = { src: string; panel: Rect }
+export type LampFace = {
+  src: string // 이 면을 정면에서 찍은 실물 렌더
+  panel: Rect // 앞 패널 영역 → 패널 면의 질감
+  tray: Rect // 받침 앞면 영역 → 받침 옆면의 질감
+}
 
 type Props = {
-  faces: readonly LampFace[] // 1~4면 실물 렌더 (배경 투명, 같은 크기로 맞춤)
+  faces: readonly LampFace[]
   panels: readonly number[] // 패널 1~4 열림 0~1
   active: number // 지금 앞을 보는 면
   onOpen: () => void // 짧게 누르기: 카드 열기
@@ -16,8 +20,28 @@ type Props = {
 }
 
 const HOLD_MS = 220
+const SIDES = [0, 1, 2, 3]
 
-// 스크롤(--p)에 따라 1→4면 렌더가 돌아가며 바뀐다. 앞 패널은 습할수록 위쪽이 바깥으로 열린다.
+// 렌더 사진의 일부를 잘라 면의 질감으로 쓴다
+function Crop({ src, rect }: { src: string; rect: Rect }) {
+  const [x, y, w, h] = rect
+  return (
+    <img
+      className="l-tex"
+      src={src}
+      alt=""
+      draggable={false}
+      style={{
+        left: `${(-x / w) * 100}%`,
+        top: `${(-y / h) * 100}%`,
+        width: `${(100 / w) * 100}%`,
+        height: `${(100 / h) * 100}%`,
+      }}
+    />
+  )
+}
+
+// 실물 렌더로 질감을 입힌 3D 조명. 스크롤(--p)에 따라 실제로 돌아가고, 패널은 습할수록 위쪽이 열린다.
 export default function LampTurntable({ faces, panels, active, onOpen, onBreath, label }: Props) {
   const timing = usePanelTiming(panels)
   const holdTimer = useRef<number | null>(null)
@@ -64,6 +88,8 @@ export default function LampTurntable({ faces, panels, active, onOpen, onBreath,
     }
   }
 
+  const k = (i: number) => ({ "--k": i }) as CSSProperties
+
   return (
     <div
       className="lamp3d"
@@ -78,50 +104,67 @@ export default function LampTurntable({ faces, panels, active, onOpen, onBreath,
       onContextMenu={(event) => event.preventDefault()}
     >
       <div className="l-glow" />
-      {faces.map((face, i) => {
-        const [x, y, w, h] = face.panel
-        const mask = { maskImage: `url(${face.src})`, WebkitMaskImage: `url(${face.src})` } as CSSProperties
-        return (
-          <div
-            key={face.src}
-            className="l-view"
-            data-active={i === active}
-            aria-hidden={i !== active}
-            style={{ "--i": i } as CSSProperties}
-          >
-            <img className="l-photo" src={face.src} alt="" draggable={false} />
-            <div className="l-light" style={mask} />
+      <div className="rig">
+        {/* 윗판과 알루미늄 프레임 */}
+        <div className="l-plate" />
+        {SIDES.map((i) => (
+          <div key={`top${i}`} className="l-part" style={k(i)}>
+            <div className="l-plate-edge" />
+            <div className="l-post" />
+            <div className="l-bar" />
+          </div>
+        ))}
+
+        {/* 안쪽 그린 아크릴 (패널이 열리면 보인다) */}
+        {SIDES.map((i) => (
+          <div key={`core${i}`} className="l-core" style={k(i)} />
+        ))}
+
+        {/* 패널 4장: 각 면의 렌더를 질감으로 쓴다 */}
+        {faces.map((face, i) => (
+          <div key={`face${i}`} className={i === active ? "l-face is-active" : "l-face"} style={k(i)}>
             <div
-              className="l-door"
+              className="l-panel"
               style={
                 {
-                  left: `${x}%`,
-                  top: `${y}%`,
-                  width: `${w}%`,
-                  height: `${h}%`,
                   "--open": panels[i] ?? 0,
                   "--panel-ms": `${timing[i]?.ms ?? 0}ms`,
                   "--panel-delay": `${timing[i]?.delay ?? 0}ms`,
                 } as CSSProperties
               }
             >
-              <img
-                src={face.src}
-                alt=""
-                draggable={false}
-                style={{
-                  left: `${(-x / w) * 100}%`,
-                  top: `${(-y / h) * 100}%`,
-                  width: `${(100 / w) * 100}%`,
-                  height: `${(100 / h) * 100}%`,
-                }}
-              />
-              <span className="l-door-light" />
+              <Crop src={face.src} rect={face.panel} />
+              <span className="l-panel-light" />
+              <span className="l-shade" />
               <span className="l-num">{String(i + 1).padStart(2, "0")}</span>
             </div>
           </div>
-        )
-      })}
+        ))}
+
+        {/* 기둥 */}
+        {SIDES.map((i) => (
+          <div key={`stem${i}`} className="l-stem" style={k(i)} />
+        ))}
+
+        {/* 받침: 윗면, 옆면(렌더 질감), 서보 4개 */}
+        <div className="l-tray-top" />
+        {faces.map((face, i) => (
+          <div key={`tray${i}`} className="l-tray-side" style={k(i)}>
+            <Crop src={face.src} rect={face.tray} />
+            <span className="l-shade" />
+          </div>
+        ))}
+        {SIDES.map((i) => (
+          <div key={`servo${i}`} className="l-servo" style={k(i)}>
+            <span className="s-front" />
+            <span className="s-back" />
+            <span className="s-left" />
+            <span className="s-right" />
+            <span className="s-top" />
+            <span className="s-drum" />
+          </div>
+        ))}
+      </div>
       <span className="l-panel-hint" aria-hidden="true">Click the panel</span>
     </div>
   )

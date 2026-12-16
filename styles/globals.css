@@ -268,7 +268,7 @@
     position: absolute;
     top: 100%;
     left: 50%;
-    margin-top: var(--space-3);
+    margin-top: var(--space-12);
     color: rgba(var(--text-rgb), 0.45);
     font-size: var(--text-micro);
     font-weight: 500;
@@ -360,12 +360,17 @@
     scroll-snap-align: start;
   }
 
-  /* ---------- 조명: 1~4면 실물 렌더, 스크롤하면 돌아간다 ---------- */
+  /* ---------- 조명: 실물 렌더를 질감으로 입힌 3D 모형 ---------- */
+  /* --P = 패널 너비. 실제 비율: 패널 1.61P 높이, 받침 2.2P 정사각, 전체 약 2.7P */
   .lamp3d {
     --H: var(--lamp-height);
+    --P: calc(var(--H) / 3.1);
+    --spin: calc(var(--p) * -90deg - 16deg);
     position: relative;
+    width: calc(var(--P) * 2.3);
     height: var(--H);
-    aspect-ratio: 1500 / 2140;
+    perspective: calc(var(--H) * 4);
+    perspective-origin: 50% 30%;
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
@@ -375,74 +380,138 @@
 
   .lamp3d:focus-visible { outline-offset: var(--space-4); }
 
-  /* 면 하나: 지금 면(--p = --i)에서 멀어질수록 옆으로 돌며 사라진다 */
-  .l-view {
-    --d: calc(var(--p) - var(--i));
-    --ad: max(var(--d), calc(var(--d) * -1));
+  .rig {
+    position: absolute;
+    top: calc(var(--P) * 0.08);
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    transform-origin: 0 calc(var(--P) * 1.4);
+    transform: rotateX(-9deg) rotateY(var(--spin));
+  }
+
+  .rig > *,
+  .l-part > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-style: preserve-3d;
+  }
+
+  .l-part { width: 0; height: 0; }
+
+  /* 바깥을 보는 면만 그린다 (안쪽 면이 앞으로 비치지 않게) */
+  .l-face,
+  .l-panel,
+  .l-core,
+  .l-plate-edge,
+  .l-post,
+  .l-bar,
+  .l-stem,
+  .l-tray-side,
+  .l-servo > span {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .l-tex {
+    position: absolute;
+    display: block;
+    max-width: none;
+    pointer-events: none;
+    -webkit-user-drag: none;
+    transition: filter var(--duration-light) var(--ease-light);
+  }
+
+  [data-power="off"] .l-tex { filter: brightness(0.6) saturate(0.8); }
+
+  /* 앞을 보지 않는 면일수록 조금 어둡게 */
+  .l-shade {
     position: absolute;
     inset: 0;
-    opacity: clamp(0, calc(1.15 - var(--ad) * 1.9), 1);
-    transform:
-      perspective(calc(var(--H) * 3))
-      translateX(calc(var(--d) * -20%))
-      rotateY(calc(var(--d) * -70deg));
+    background: var(--ink);
+    opacity: calc((1 - cos(calc(var(--k) * 90deg + var(--spin)))) * 0.16);
     pointer-events: none;
   }
 
-  .l-view[data-active="true"] { z-index: 1; }
+  /* 윗판 */
+  .l-plate {
+    width: calc(var(--P) * 1.24);
+    height: calc(var(--P) * 1.24);
+    background: linear-gradient(135deg, var(--frost), var(--fog));
+    transform: translate(-50%, -50%) rotateX(90deg);
+  }
 
-  .l-photo {
+  .l-plate-edge {
+    width: calc(var(--P) * 1.24);
+    height: calc(var(--P) * 0.025);
+    background: var(--fog);
+    transform: translateX(-50%) rotateY(calc(var(--k) * 90deg)) translateZ(calc(var(--P) * 0.62));
+  }
+
+  .l-post {
+    width: calc(var(--P) * 0.09);
+    height: calc(var(--P) * 0.34);
+    background: linear-gradient(90deg, var(--alloy), var(--frost) 45%, var(--alloy));
+    transform: translate(-50%, calc(var(--P) * 0.025)) rotateY(calc(var(--k) * 90deg + 45deg)) translateZ(calc(var(--P) * 0.64));
+  }
+
+  .l-bar {
+    width: var(--P);
+    height: calc(var(--P) * 0.09);
+    background: linear-gradient(180deg, var(--frost), var(--alloy));
+    transform: translate(-50%, calc(var(--P) * 0.27)) rotateY(calc(var(--k) * 90deg)) translateZ(calc(var(--P) * 0.47));
+  }
+
+  /* 안쪽 그린 아크릴 */
+  .l-core {
+    width: calc(var(--P) * 0.62);
+    height: calc(var(--P) * 1.3);
+    background: radial-gradient(closest-side, rgba(var(--glow-rgb), calc(0.55 + var(--light) * 0.45)), rgba(var(--leaf-rgb), 0.35));
+    transform: translate(-50%, calc(var(--P) * 0.52)) rotateY(calc(var(--k) * 90deg)) translateZ(calc(var(--P) * 0.3));
+  }
+
+  [data-power="off"] .l-core { background: rgba(var(--leaf-rgb), 0.25); }
+
+  /* 패널 */
+  .l-face {
+    width: var(--P);
+    height: calc(var(--P) * 1.61);
+    transform: translate(-50%, calc(var(--P) * 0.36)) rotateY(calc(var(--k) * 90deg)) translateZ(calc(var(--P) * 0.5));
+  }
+
+  .l-panel {
     position: absolute;
     inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    filter: drop-shadow(0 calc(var(--H) * 0.02) calc(var(--H) * 0.03) rgba(var(--ink-rgb), 0.16));
-    transition: filter var(--duration-light) var(--ease-light);
-    -webkit-user-drag: none;
-  }
-
-  [data-power="off"] .l-photo,
-  [data-power="off"] .l-door img {
-    filter: brightness(0.6) saturate(0.8);
-  }
-
-  /* 볕: 습할수록 젖빛 패널 안쪽이 초록 빛으로 밝아진다 (사진 모양대로만 칠함) */
-  .l-light {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(34% 26% at 50% 36%, rgba(var(--glow-rgb), 0.95), rgba(var(--glow-rgb), 0) 100%);
-    mix-blend-mode: screen;
-    opacity: calc(var(--light) * 0.85);
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
-    transition: opacity var(--duration-light) var(--ease-light);
-  }
-
-  [data-power="off"] .l-light { opacity: 0; }
-
-  /* 앞 패널: 아래 모서리를 축으로 위쪽이 바깥으로 열린다 (서보와 같은 속도) */
-  .l-door {
-    position: absolute;
     overflow: hidden;
     transform-origin: 50% 100%;
-    transform: perspective(calc(var(--H) * 1.6)) rotateX(calc(var(--open) * -20deg));
-    transition: transform var(--panel-ms) var(--ease-panel) var(--panel-delay);
+    transform: rotateX(calc(var(--open) * -20deg));
+    transition: transform var(--panel-ms, 0ms) var(--ease-panel) var(--panel-delay, 0ms);
   }
 
-  .l-door img {
+  /* 볕: 습할수록 패널 안쪽이 초록 빛으로 밝아진다 */
+  .l-panel-light {
     position: absolute;
-    max-width: none;
-    transition: filter var(--duration-light) var(--ease-light);
+    inset: 0;
+    background: radial-gradient(60% 45% at 50% 42%, rgba(var(--glow-rgb), 0.9), rgba(var(--glow-rgb), 0));
+    mix-blend-mode: screen;
+    opacity: calc(var(--light) * 0.8);
+    transition: opacity var(--duration-light) var(--ease-light);
+    pointer-events: none;
   }
 
-  .l-door-light {
+  [data-power="off"] .l-panel-light { opacity: 0; }
+
+  .l-panel::after {
+    content: "";
     position: absolute;
     inset: 0;
     background: radial-gradient(ellipse at center, rgba(var(--glow-rgb), 0.7), rgba(var(--glow-rgb), 0.15) 70%, transparent);
     box-shadow: inset 0 0 0 1px var(--glow);
     opacity: 0;
     transition: opacity var(--duration-control);
+    pointer-events: none;
   }
 
   .l-num {
@@ -451,19 +520,97 @@
     left: 6%;
     color: rgba(var(--ink-rgb), 0.4);
     font-family: var(--font-mono);
-    font-size: max(10px, calc(var(--H) * 0.016));
+    font-size: max(10px, calc(var(--P) * 0.045));
   }
 
-  .l-view[data-active="true"] .l-num { color: var(--leaf); }
+  .l-face.is-active .l-num { color: var(--leaf); }
   [data-power="off"] .l-num { color: rgba(var(--frost-rgb), 0.5); }
+
+  /* 기둥 */
+  .l-stem {
+    width: calc(var(--P) * 0.32);
+    height: calc(var(--P) * 0.27);
+    background: linear-gradient(90deg, var(--alloy), var(--frost) 50%, var(--alloy));
+    transform: translate(-50%, calc(var(--P) * 1.96)) rotateY(calc(var(--k) * 90deg)) translateZ(calc(var(--P) * 0.16));
+  }
+
+  /* 받침 */
+  .l-tray-top {
+    width: calc(var(--P) * 2.2);
+    height: calc(var(--P) * 2.2);
+    background: radial-gradient(circle at 50% 50%, var(--frost), var(--fog));
+    box-shadow: inset 0 0 0 calc(var(--P) * 0.03) rgba(var(--frost-rgb), 0.9);
+    transform: translate(-50%, calc(var(--P) * (2.25 - 1.1))) rotateX(90deg);
+  }
+
+  [data-power="off"] .l-tray-top { filter: brightness(0.6); }
+
+  .l-tray-side {
+    width: calc(var(--P) * 2.2);
+    height: calc(var(--P) * 0.47);
+    overflow: hidden;
+    transform: translate(-50%, calc(var(--P) * 2.25)) rotateY(calc(var(--k) * 90deg)) translateZ(calc(var(--P) * 1.1));
+  }
+
+  /* 서보: 검은 상자 + 실을 감는 흰 드럼 */
+  .l-servo {
+    width: calc(var(--P) * 0.34);
+    height: calc(var(--P) * 0.2);
+    transform:
+      translate(-50%, calc(var(--P) * 2.035))
+      rotateY(calc(var(--k) * 90deg))
+      translateZ(calc(var(--P) * 0.78))
+      translateX(calc(var(--P) * -0.28));
+  }
+
+  .l-servo > span {
+    position: absolute;
+    background: var(--ink);
+  }
+
+  .s-front,
+  .s-back { inset: 0; }
+  .s-front { transform: translateZ(calc(var(--P) * 0.085)); background: var(--ink); }
+  .s-back { transform: translateZ(calc(var(--P) * -0.085)) rotateY(180deg); }
+
+  .s-left,
+  .s-right {
+    top: 0;
+    left: calc(50% - var(--P) * 0.085);
+    width: calc(var(--P) * 0.17);
+    height: 100%;
+    filter: brightness(1.4);
+  }
+
+  .s-left { transform: translateX(calc(var(--P) * -0.17)) rotateY(-90deg); }
+  .s-right { transform: translateX(calc(var(--P) * 0.17)) rotateY(90deg); }
+
+  .s-top {
+    top: calc(var(--P) * -0.085);
+    left: 0;
+    width: 100%;
+    height: calc(var(--P) * 0.17);
+    filter: brightness(1.8);
+    transform: rotateX(90deg);
+  }
+
+  .l-servo > .s-drum {
+    top: calc(var(--P) * 0.02);
+    right: calc(var(--P) * 0.02);
+    width: calc(var(--P) * 0.13);
+    height: calc(var(--P) * 0.13);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--fog) 30%, var(--frost) 32%);
+    transform: translateZ(calc(var(--P) * 0.1));
+  }
 
   /* 조명 뒤로 번지는 빛 */
   .l-glow {
     position: absolute;
-    top: 4%;
-    left: -20%;
-    width: 140%;
-    height: 66%;
+    top: 0;
+    left: -10%;
+    width: 120%;
+    height: 72%;
     border-radius: 50%;
     background: radial-gradient(closest-side, rgba(var(--glow-rgb), 0.9), rgba(var(--glow-rgb), 0.25) 55%, transparent);
     filter: blur(calc(var(--H) * 0.03));
@@ -480,7 +627,7 @@
   .l-panel-hint {
     position: absolute;
     z-index: 2;
-    top: 40%;
+    top: 38%;
     left: 50%;
     width: max-content;
     padding: var(--space-1) var(--space-2);
@@ -500,8 +647,8 @@
     .lamp3d:hover .l-panel-hint,
     .lamp3d:focus-visible .l-panel-hint { opacity: 1; }
 
-    .lamp3d:hover .l-view[data-active="true"] .l-door-light,
-    .lamp3d:focus-visible .l-view[data-active="true"] .l-door-light {
+    .lamp3d:hover .is-active .l-panel::after,
+    .lamp3d:focus-visible .is-active .l-panel::after {
       opacity: 1;
       animation: panel-glow-pulse 950ms ease-in-out 3;
     }
@@ -897,7 +1044,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .scroll-cue { animation: none; }
-    .l-door-light { animation: none !important; }
+    .l-panel::after { animation: none !important; }
 
     *, *::before, *::after {
       animation-duration: 1ms !important;

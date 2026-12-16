@@ -7,12 +7,12 @@ import { CATEGORIES, PRODUCT } from "./product"
 
 const media = (file: string) => `${import.meta.env.BASE_URL}media/${file}`
 
-// 1~4면 실물 렌더와 각 면 앞 패널의 위치(%)
+// 1~4면 실물 렌더와, 질감으로 쓸 앞 패널·받침 앞면의 위치(%)
 const LAMP_FACES: readonly LampFace[] = [
-  { src: media("lamp-1.webp"), panel: [25.6, 16.5, 43.4, 48.7] },
-  { src: media("lamp-2.webp"), panel: [28, 18.9, 44, 46.5] },
-  { src: media("lamp-3.webp"), panel: [31, 15.1, 43, 49] },
-  { src: media("lamp-4.webp"), panel: [26, 11.9, 46, 47.7] },
+  { src: media("lamp-1.webp"), panel: [26, 16.6, 43, 48.4], tray: [1.7, 84.1, 96.4, 14.4] },
+  { src: media("lamp-2.webp"), panel: [28.4, 19, 43.4, 46.3], tray: [3.7, 84.3, 92.6, 14.2] },
+  { src: media("lamp-3.webp"), panel: [31.3, 15.2, 42.6, 48.8], tray: [1, 84.4, 97.9, 14.1] },
+  { src: media("lamp-4.webp"), panel: [26.3, 12, 45.4, 47.5], tray: [9.7, 85.3, 80.5, 13.1] },
 ]
 
 const SOURCES: { id: Source; label: string }[] = [
@@ -76,7 +76,7 @@ export default function App() {
     const title = cue?.parentElement
     if (!atStart || !stage || !cue || !title) return
 
-    const panels = stage.querySelectorAll('.l-view[data-active="true"] .l-photo')
+    const panels = stage.querySelectorAll(".lamp3d")
     let frame = 0
     const placeCue = () => {
       frame = 0
