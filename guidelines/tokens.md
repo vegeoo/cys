@@ -1,65 +1,63 @@
 # 볕 BYEOT 디자인 토큰
 
-모든 색, 글꼴, 간격, 모서리, 움직임은 `styles/globals.css`의 CSS 변수로만 정의한다. 컴포넌트 안에 색이나 글꼴을 직접 쓰지 않는다. 웹사이트의 '디자인 시스템' 섹션은 `src/designTokens.ts`로 같은 값을 보여 준다.
+모든 색, 글꼴, 간격, 모서리, 움직임은 `styles/globals.css`의 CSS 변수로만 정의한다. 컴포넌트 안에 색이나 글꼴을 직접 쓰지 않는다. 웹사이트의 'Design System' 카드도 같은 값을 보여 준다.
 
 ## 색
 
-조명의 재료(젖빛 아크릴, 그린 아크릴, 알루미늄)와 무드보드의 흐린 초록에서 가져왔다.
+조명의 재료(젖빛 아크릴, 그린 아크릴, 알루미늄)와 배경의 마른 꽃에서 가져왔다.
 
 | 이름 | 토큰 | 값 | 용도 |
 | --- | --- | --- | --- |
 | Mist | `--mist` | #E6E9E3 | 바탕, 흐린 날의 젖빛 공기 |
-| Frost | `--frost` | #F6F7F3 | 젖빛 아크릴 패널, 버튼 글자 |
+| Frost | `--frost` | #F6F7F3 | 젖빛 아크릴 패널, 카드 |
 | Fog | `--fog` | #D3D9CF | 보조 면 |
-| Sage | `--sage` | #A3B094 | 보조 그래픽, 간격 막대, 인용선 |
-| Leaf | `--leaf` | #6F8F52 | 괄호 키워드, 슬라이더, 패널 막대 |
-| Moss | `--moss` | #3E5233 | 강조 글자, 포커스, 버튼 hover |
+| Sage | `--sage` | #A3B094 | 마른 잎, 카드 그림 |
+| Leaf | `--leaf` | #6F8F52 | 현재 카테고리 표시(네모, 밑줄, 패널 번호) |
+| Moss | `--moss` | #3E5233 | 색 견본 |
 | Glow | `--glow` | #A6D47A | 그린 아크릴을 지난 LED 빛 |
 | Alloy | `--alloy` | #B7BCBF | 알루미늄 프로파일 |
-| Ink | `--ink` | #262A24 | 본문 글자, 버튼 |
+| Ink | `--ink` | #262A24 | 글자 |
 | Ink soft | `--ink-soft` | #5D6458 | 보조 글자 |
 | Olive | `--olive` | #3F4134 | 꺼짐 상태 바탕 |
 | Olive text | `--olive-text` | #E4E6DC | 꺼짐 상태 글자 |
-| Olive soft | `--olive-soft` | #A9AB98 | 꺼짐 상태 보조 글자 |
 
-투명도가 필요한 경우 위 색에서 파생한 토큰만 쓴다: `--frost-glass`, `--frost-veil`, `--olive-glass`, `--glow-rgb`, `--leaf-shadow-rgb`, `--ink-rgb`, `--frost-rgb`.
+투명도가 필요한 경우 위 색의 RGB 토큰만 쓴다: `--ink-rgb`, `--frost-rgb`, `--glow-rgb`, `--leaf-rgb`, `--olive-rgb`, `--olive-text-rgb`, `--fog-rgb`.
 
 ### 상태별 역할 토큰
 
 | 토큰 | 켜짐 | 꺼짐 |
 | --- | --- | --- |
-| `--bg` | Mist | Olive |
-| `--text` | Ink | Olive text |
-| `--text-soft` | Ink soft | Olive soft |
-| `--accent` | Moss | Olive text |
-| `--glass` | Frost glass | Olive glass |
+| `--text` / `--text-rgb` | Ink | Olive text |
+| 배경 베일 | Frost, 볕이 강할수록 옅어짐 | Olive 78% |
 | `--light` | LED 밝기 / 255 (최소 0.06) | 0 |
+| `--p` | 스크롤 진행도 0~3 (조명 회전 = `--p` × −90°) | 같음 |
 
 ## 글꼴
 
 | 이름 | 글꼴 | 크기 | 용도 |
 | --- | --- | --- | --- |
-| Hero | Noto Serif KR 300 | clamp(120px, 17vw, 240px) | 제품명 '볕' |
-| Title | Noto Serif KR 300 | clamp(38px, 5.4vw, 64px) | 섹션 제목 |
-| Keyword | Noto Serif KR 300 | clamp(52px, 8vw, 104px) | (감지) (볕) (환기) |
-| Heading | Noto Serif KR 500 | 28px | 상태, 장면 이름 |
-| Lead | Noto Serif KR 400 | 21px | 상태 문장, 태그라인 |
-| Body | Pretendard 400 | 16px | 본문 |
-| Caption | Pretendard 400 | 12–14px | 라벨, 보조 정보 |
+| Giant | Poppins 700 | 12.5vw | 배경 글자 BYEOT. |
+| Title | Poppins 700 | clamp(28px, 3.6vw, 56px) | 카테고리 이름 (Concept. 등) |
+| Number | Poppins 600 | clamp(12px, 1.1vw, 16px) | 오른쪽 번호 01–04 |
+| Micro | Poppins 500–600 | 10px | 메뉴(Demo / Live / USB, On / Off), 안내 |
+| Card title | Roboto Mono 400 | 19px | 카드 제목 (SENSE 01 등) |
+| Card | Roboto Mono 400 | 12px | 카드 태그, 본문, 표 |
+| Korean | Pretendard 400–500 | 글자 크기는 위를 따름 | 한글은 위 글꼴에서 Pretendard로 표시 |
 
-- 수치는 `font-variant-numeric: tabular-nums`
-- 영문 대문자 라벨을 쓰지 않는다.
+- 글꼴은 npm 패키지(`@fontsource/poppins`, `@fontsource/roboto-mono`, `pretendard`)로 넣어 외부 요청이 없다.
 
 ## 간격
 
-`--space-1` 4, `--space-2` 8, `--space-3` 12, `--space-4` 16, `--space-6` 24, `--space-8` 32, `--space-12` 48, `--space-16` 64, `--space-24` 96
+`--space-1` 4, `--space-2` 8, `--space-3` 12, `--space-4` 16, `--space-6` 24, `--space-8` 32, `--space-12` 48, `--space-16` 64
+
+`--edge`: 화면 가장자리 여백, max(12px, 0.9vw)
 
 ## 모서리
 
 | 토큰 | 값 | 용도 |
 | --- | --- | --- |
-| `--radius-panel` | 3px | 아크릴 패널, 사진, 색 견본 |
-| `--radius-pill` | 999px | 젖빛 유리 컨트롤, 버튼 |
+| `--radius-panel` | 3px | 아크릴 패널, 색 견본 |
+| `--radius-card` | 14px | 티켓 카드 |
 
 ## 움직임 (하드웨어와 같은 값)
 
@@ -73,6 +71,6 @@
 
 ## 반응형
 
-- 900px 미만: 히어로와 섹션 머리를 세로로 쌓는다.
-- 560px 미만: 키워드, 상태, 사진, 사양을 한 줄로 쌓고 조명 그래픽을 70%로 줄인다.
-- 375px에서 가로 스크롤이 없어야 한다.
+- 가로 화면: 레퍼런스 레이아웃 (조명 가로 37%, 카테고리 이름 가로 67%, 양옆 네모와 번호)
+- 세로 화면(가로 ≤ 세로): BYEOT. 위, 조명 가운데, 카테고리 이름 아래. 카드는 옆으로 넘김
+- 390px에서 가로 스크롤이 없어야 한다.

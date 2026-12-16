@@ -8,9 +8,12 @@ importers:
 
   .:
     dependencies:
-      '@fontsource/noto-serif-kr':
-        specifier: ^5.3.2
-        version: 5.3.2
+      '@fontsource/poppins':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/roboto-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@supabase/supabase-js':
         specifier: ^2.118.0
         version: 2.118.0
@@ -63,8 +66,11 @@ packages:
   '@emnapi/wasi-threads@1.2.0':
     resolution: {integrity: sha512-N10dEJNSsUx41Z6pZsXU8FjPjpBEplgH24sfkmITrBED1/U2Esum9F3lfLrMjKHHjmi557zQn7kR9R+XWXu5Rg==}
 
-  '@fontsource/noto-serif-kr@5.3.2':
-    resolution: {integrity: sha512-Pn8CYcIFEA6LWzTlCobFuG2S50Ok4zVigM33DGl8Eo9FRSQQLaXRlj0DvjJyLkMOrsPshJr9VRn2Msa05iZYig==}
+  '@fontsource/poppins@5.3.1':
+    resolution: {integrity: sha512-sH7ktN6Hs8VatX6SgvQCVDXk3HonZZNMPhjJT3PaY/4qhzDWKDcqydQG/550sqbjiSLrEqHTsr0EnAT+zcgq/A==}
+
+  '@fontsource/roboto-mono@5.3.1':
+    resolution: {integrity: sha512-yjxz2b7hK2UgC+cL2GTslEH5lQwSiG9kjryGvUek1lySCq/3Z04k4CqDeho0CAEo/v9zGDXK7HFZ/F3tt47HsA==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -609,7 +615,9 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
-  '@fontsource/noto-serif-kr@5.3.2': {}
+  '@fontsource/poppins@5.3.1': {}
+
+  '@fontsource/roboto-mono@5.3.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

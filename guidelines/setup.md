@@ -3,27 +3,24 @@
 ## 스택
 
 - React, TypeScript, Vite, Tailwind CSS v4 구조를 유지한다.
-- 글꼴: `pretendard`, `@fontsource/noto-serif-kr` (npm 패키지, 외부 요청 없음)
+- 글꼴: `@fontsource/poppins`, `@fontsource/roboto-mono`, `pretendard` (npm 패키지, 외부 요청 없음)
 - `@supabase/supabase-js` v2
 
 ## 파일 구조
 
 ```text
 src/
-  product.ts          제품명, 컨셉, 키워드, 상태, 사용 장면, 사양
-  designTokens.ts     디자인 시스템 섹션에 보여 줄 토큰
+  product.ts          제품명, 카테고리 4개와 카드 내용
   lib/lamp.ts         조명 상태 모델, 하드웨어 값(HW), DATA 줄 해석
   lib/useLamp.ts      데모 / 실시간 / USB 상태 관리, 패널 타이밍
   lib/device.ts       Supabase 실시간 연결
   lib/serial.ts       Web Serial(USB) 연결
   components/
-    Atmosphere.tsx    빛 번짐, 잎 그림자, 질감
-    LampFigure.tsx    조명 정면 그래픽
-    LivePanel.tsx     상태 문장, 수치, 컨트롤
-    PanelBars.tsx     패널별 열림 막대
-  App.tsx
+    Lamp3D.tsx        스크롤에 따라 도는 3D 조명
+    Cards.tsx         티켓 모양 카드
+  App.tsx             화면 틀, 스크롤 → 회전
 styles/globals.css    토큰과 스타일
-public/media/         조명 사진, 작동 영상
+public/media/         배경 꽃 사진(bloom.jpg)
 hardware/lamp_full/   아두이노 코드
 bridge.py             아두이노 ↔ Supabase 브리지
 ```

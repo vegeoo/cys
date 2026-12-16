@@ -1,20 +1,28 @@
-import type { CSSProperties } from "react"
-import Atmosphere from "./components/Atmosphere"
-import BreathButton from "./components/BreathButton"
-import KeywordTiles from "./components/KeywordTiles"
-import LampDrawing from "./components/LampDrawing"
-import LampFigure from "./components/LampFigure"
-import LivePanel from "./components/LivePanel"
-import { COLOR_TOKENS, SPACE_TOKENS, TYPE_TOKENS } from "./designTokens"
-import { HW } from "./lib/lamp"
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react"
+import Cards from "./components/Cards"
+import Lamp3D from "./components/Lamp3D"
+import { HW, type LinkStatus, type Source } from "./lib/lamp"
 import { useLamp } from "./lib/useLamp"
-import { PRODUCT, SCENARIOS, SPECS, STATES } from "./product"
+import { CATEGORIES, PRODUCT } from "./product"
 
-const STATE_FIGURES: Record<string, { panels: number[]; light: number; power: boolean }> = {
-  off: { panels: [0, 0, 0, 0], light: 0, power: false },
-  idle: { panels: [0, 0, 0, 0], light: 0.06, power: true },
-  humid: { panels: [1, 1, 1, 1], light: 1, power: true },
-  dry: { panels: [0.25, 0.25, 0.25, 0.25], light: 0.25, power: true },
+const media = (file: string) => `${import.meta.env.BASE_URL}media/${file}`
+
+const SOURCES: { id: Source; label: string }[] = [
+  { id: "demo", label: "Demo" },
+  { id: "cloud", label: "Live" },
+  { id: "usb", label: "USB" },
+]
+
+function statusText(source: Source, status: LinkStatus) {
+  if (source === "demo") return ""
+  if (status === "connected") return source === "usb" ? "USB로 연결됐어요" : "실시간 연결됐어요"
+  if (status === "connecting") return source === "usb" ? "조명 데이터를 기다리는 중" : "연결하는 중"
+  if (status === "unsupported")
+    return source === "usb" ? "데스크톱 크롬에서 열어 주세요" : "실시간 연결이 설정되지 않았어요"
+  if (status === "cancelled") return "포트를 골라 주세요"
+  if (status === "busy") return "아두이노 IDE를 닫고 다시 눌러 주세요"
+  if (status === "idle") return "USB 연결이 끊겼어요"
+  return "연결에 실패했어요"
 }
 
 export default function App() {
@@ -22,210 +30,152 @@ export default function App() {
   const { state } = lamp
   const light = state.power ? Math.max(0.06, state.brightness / HW.maxBrightness) : 0
 
-  const currentState = !state.power
-    ? "off"
-    : lamp.autoClosed
-      ? "dry"
-      : state.level > 0
-        ? "humid"
-        : "idle"
+  const pageRef = useRef<HTMLDivElement | null>(null)
+  const snapRef = useRef<HTMLDivElement | null>(null)
+  const [active, setActive] = useState(0)
+  const [openCategory, setOpenCategory] = useState<number | null>(null)
+
+  // 스크롤 한 화면 = 조명 90° 회전 = 다음 카테고리
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const step = snapRef.current?.offsetHeight || window.innerHeight
+      const progress = Math.min(CATEGORIES.length - 1, Math.max(0, window.scrollY / step))
+      pageRef.current?.style.setProperty("--p", progress.toFixed(4))
+      setActive(Math.round(progress))
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  const goTo = (index: number) => {
+    const step = snapRef.current?.offsetHeight || window.innerHeight
+    window.scrollTo({ top: index * step, behavior: "smooth" })
+  }
+
+  const closeCards = useCallback(() => setOpenCategory(null), [])
+  const category = CATEGORIES[active]
+  const humidity = state.humidity === null ? "–" : `${Math.round(state.humidity)}%`
 
   return (
     <div
+      ref={pageRef}
       className="page"
       data-power={state.power ? "on" : "off"}
+      data-deck={openCategory === null ? "closed" : "open"}
       style={{ "--light": light } as CSSProperties}
     >
-      <Atmosphere />
-
-      <nav className="nav glass" aria-label="페이지 메뉴">
-        <a className="nav-brand" href="#top">
-          {PRODUCT.name}
-        </a>
-        <a href="#concept">컨셉</a>
-        <a href="#states">작동</a>
-        <a href="#scenes">장면</a>
-        <a href="#specs">사양</a>
-        <a href="#design">디자인</a>
-      </nav>
-
-      <div className="content">
-        {/* 첫 화면: 직접 숨을 불어 조명을 움직여 보는 곳 */}
-        <header id="top" className="stage">
-          <div className="stage-copy">
-            <h1 className="stage-name">
-              {PRODUCT.name}
-              <span className="stage-latin">{PRODUCT.latin}</span>
-            </h1>
-            <p className="stage-tagline">{PRODUCT.tagline}</p>
-          </div>
-
-          <div className="stage-lamp">
-            <LampFigure
-              panels={state.panels}
-              label={`조명 그래픽: 빛 ${Math.round(light * 100)}%`}
-            />
-            {lamp.source === "demo" ? (
-              <BreathButton
-                humidity={lamp.demoHumidity}
-                active={lamp.breathing}
-                onChange={lamp.setBreathing}
-              />
-            ) : (
-              <p className="stage-hint">실제 조명의 센서에 숨을 불어 보세요</p>
-            )}
-          </div>
-
-          <div className="stage-live">
-            <LivePanel lamp={lamp} />
-          </div>
-
-          <a className="scroll-cue" href="#concept" aria-label="아래로 이동해 제품 소개 보기">
-            <span />
-          </a>
-        </header>
-
-        <section id="concept" className="section wrap">
-          <div className="section-head">
-            <h2 className="section-title">{PRODUCT.conceptTitle}</h2>
-            <p className="section-lead">{PRODUCT.conceptLine}</p>
-          </div>
-          <KeywordTiles state={state} light={light} />
-        </section>
-
-        <section id="states" className="section wrap">
-          <div className="section-head">
-            <h2 className="section-title">조명이 바뀌면, 화면도</h2>
-          </div>
-
-          <ol className="track">
-            {STATES.map((item) => {
-              const figure = STATE_FIGURES[item.id]
-              const isNow = currentState === item.id
-              return (
-                <li className="station" key={item.id} aria-current={isNow}>
-                  <div
-                    className="station-figure"
-                    data-power={figure.power ? "on" : "off"}
-                    style={{ "--light": figure.light } as CSSProperties}
-                  >
-                    <LampFigure panels={figure.panels} size={0.36} label={`${item.name} 상태의 조명`} />
-                  </div>
-                  <span className="station-dot" />
-                  <h3 className="station-name">
-                    {item.name}
-                    {isNow && <span className="station-now">지금</span>}
-                  </h3>
-                  <p className="station-line">{item.line}</p>
-                </li>
-              )
-            })}
-          </ol>
-        </section>
-
-        <section id="scenes" className="section wrap">
-          <div className="section-head">
-            <h2 className="section-title">이런 순간에</h2>
-          </div>
-          <div className="scenes">
-            {SCENARIOS.map((scene, i) => (
-              <article className={`scene is-${i + 1}`} key={scene.place}>
-                <span className="scene-mark" aria-hidden="true">
-                  ({scene.mark})
-                </span>
-                <div className="scene-body">
-                  <p className="scene-meta">
-                    {scene.time}
-                    <span>습도 {scene.humidity}%</span>
-                  </p>
-                  <h3 className="scene-place">{scene.place}</h3>
-                  <p>{scene.line}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="specs" className="section wrap">
-          <div className="section-head">
-            <h2 className="section-title">사양</h2>
-          </div>
-          <div className="spec-layout">
-            <LampDrawing />
-            <dl className="specs">
-              {SPECS.map((spec) => (
-                <div key={spec.label} style={{ display: "contents" }}>
-                  <dt>{spec.label}</dt>
-                  <dd>{spec.value || "측정 예정"}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-
-        <section id="design" className="section wrap">
-          <div className="section-head">
-            <h2 className="section-title">디자인 시스템</h2>
-            <p className="section-lead">조명의 재료에서 가져온 색, 두 가지 글꼴, 4px 단위 간격.</p>
-          </div>
-
-          <div className="ds-block">
-            <h3 className="ds-title">색</h3>
-            <div className="swatches">
-              {COLOR_TOKENS.map((color) => (
-                <div key={color.token}>
-                  <div className="swatch-chip" style={{ background: `var(${color.token})` }} />
-                  <p className="swatch-name">{color.name}</p>
-                  <p className="swatch-meta">{color.hex}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="ds-grid">
-            <div className="ds-block">
-              <h3 className="ds-title">글꼴</h3>
-              {TYPE_TOKENS.map((type) => (
-                <div className="type-row" key={type.name}>
-                  <p className="type-meta">
-                    {type.name}
-                    <br />
-                    {type.font}, {type.size}
-                  </p>
-                  <p
-                    style={{
-                      fontFamily: type.serif ? "var(--font-serif)" : "var(--font-sans)",
-                      fontSize: `${type.px}px`,
-                      fontWeight: type.font.includes("300") ? 300 : type.font.includes("500") ? 500 : 400,
-                      lineHeight: 1.3,
-                    }}
-                  >
-                    {type.sample}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="ds-block">
-              <h3 className="ds-title">간격</h3>
-              {SPACE_TOKENS.map((space) => (
-                <div className="space-row" key={space}>
-                  <span style={{ width: "3em" }}>{space}px</span>
-                  <span className="space-bar" style={{ width: `${space}px` }} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <footer className="footer">
-          <div className="wrap">
-            <strong>
-              {PRODUCT.name} {PRODUCT.latin}
-            </strong>
-          </div>
-        </footer>
+      {/* 배경: 젖빛 너머의 마른 꽃. 볕이 들수록 또렷해진다 */}
+      <div className="bloom" aria-hidden="true">
+        <img src={media("bloom.jpg")} alt="" />
       </div>
+      <div className="veil" aria-hidden="true" />
+
+      <div className="frame">
+        <span className="progress" aria-hidden="true" />
+
+        <nav className="top-nav" aria-label="연결 방식">
+          {SOURCES.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={lamp.source === item.id}
+              onClick={() => lamp.setSource(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </nav>
+
+        <nav className="side-marks" aria-label="카테고리">
+          {CATEGORIES.map((item, i) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-label={item.title}
+              aria-current={i === active}
+              onClick={() => goTo(i)}
+            />
+          ))}
+        </nav>
+
+        <nav className="side-numbers" aria-label="카테고리 번호">
+          {CATEGORIES.map((item, i) => (
+            <button key={item.id} type="button" aria-current={i === active} onClick={() => goTo(i)}>
+              {String(i + 1).padStart(2, "0")}
+            </button>
+          ))}
+        </nav>
+
+        <p className="giant" aria-hidden="true">
+          {PRODUCT.latin}.
+        </p>
+
+        <div className="stage-lamp">
+          <Lamp3D
+            panels={state.panels}
+            active={active}
+            onOpen={() => setOpenCategory(active)}
+            onBreath={lamp.setBreathing}
+            label={`${category.title} 패널. 눌러서 카드 열기, 길게 눌러 숨 불기`}
+          />
+          <p className="stage-hint">
+            {lamp.source === "demo" ? "Click the panel  /  Hold to breathe" : "Click the panel"}
+          </p>
+        </div>
+
+        <div className="stage-title">
+          <h1 key={category.id} className="title">
+            <button type="button" onClick={() => setOpenCategory(active)}>
+              {category.title}.
+            </button>
+          </h1>
+          <span className="title-bar" />
+        </div>
+
+        <div className="corner-left">
+          <span>Humidity</span>
+          <strong>{humidity}</strong>
+        </div>
+
+        <nav className="bottom-nav" aria-label="조명 전원">
+          <button type="button" aria-pressed={state.power} onClick={() => !state.power && lamp.togglePower()}>
+            On
+          </button>
+          <span aria-hidden="true">/</span>
+          <button type="button" aria-pressed={!state.power} onClick={() => state.power && lamp.togglePower()}>
+            Off
+          </button>
+        </nav>
+
+        <p className="corner-right" aria-live="polite">
+          {statusText(lamp.source, lamp.status)}
+        </p>
+      </div>
+
+      {/* 스크롤 구간: 카테고리마다 한 화면 */}
+      <div className="scroller" aria-hidden="true">
+        {CATEGORIES.map((item, i) => (
+          <div key={item.id} ref={i === 0 ? snapRef : undefined} className="snap" />
+        ))}
+      </div>
+
+      <Cards
+        category={openCategory === null ? null : CATEGORIES[openCategory]}
+        state={state}
+        light={light}
+        onClose={closeCards}
+      />
     </div>
   )
 }
