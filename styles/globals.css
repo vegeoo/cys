@@ -139,6 +139,7 @@
 
   /* ---------- 화면 틀 (레퍼런스 레이아웃) ---------- */
   .frame {
+    --stage-center: 48%;
     position: fixed;
     inset: 0;
     z-index: 1;
@@ -236,8 +237,13 @@
 
   .side-numbers button[aria-current="true"] { color: var(--text); }
 
+  .giant,
+  .stage-title {
+    top: var(--stage-center);
+    transform: translateY(-50%);
+  }
+
   .giant {
-    top: 50%;
     left: 3.5vw;
     z-index: 1;
     color: rgba(var(--text-rgb), 0.68);
@@ -246,12 +252,11 @@
     letter-spacing: -0.02em;
     line-height: 1;
     white-space: nowrap;
-    transform: translateY(-52%);
     pointer-events: none;
   }
 
   .stage-lamp {
-    top: 48%;
+    top: var(--stage-center);
     left: 37%;
     transform: translate(-50%, -50%);
   }
@@ -303,7 +308,6 @@
   }
 
   .stage-title {
-    top: 36.5vh;
     left: 67.3vw;
     width: 25vw;
   }
@@ -975,6 +979,7 @@
       bottom: 13svh;
       left: 10vw;
       width: 80vw;
+      transform: none;
     }
 
     .title { font-size: clamp(32px, 9vw, 56px); }
