@@ -40,7 +40,7 @@
   --text-num: clamp(12px, 1.1vw, 16px);   /* 오른쪽 번호 */
   --text-card: 19px;       /* 카드 제목 */
   --text-title: clamp(28px, 3.6vw, 56px); /* 카테고리 이름 */
-  --text-giant: min(7vw, 10svh); /* 브랜드 글자 BYEOT. */
+  --text-giant: clamp(14px, 1.6vw, 22px); /* 브랜드 글자 BYEOT. */
 
   /* 간격: 4px 배수 */
   --space-1: 4px;
@@ -237,16 +237,14 @@
   .side-numbers button[aria-current="true"] { color: var(--text); }
 
   .giant {
-    top: 50%;
-    left: 3.5vw;
-    z-index: 1;
+    bottom: calc(1.6vh + var(--space-8));
+    left: var(--edge);
     color: rgba(var(--text-rgb), 0.68);
     font-size: var(--text-giant);
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1;
     white-space: nowrap;
-    transform: translateY(-52%);
     pointer-events: none;
   }
 
@@ -883,10 +881,8 @@
   /* ---------- 세로 화면 (휴대폰, 세로 태블릿) ---------- */
   @media (max-aspect-ratio: 1/1) {
     .giant {
-      --text-giant: min(17vw, 12svh);
       top: 9svh;
-      left: 4vw;
-      transform: none;
+      bottom: auto;
     }
 
     .stage-lamp { top: 45svh; left: 50%; }

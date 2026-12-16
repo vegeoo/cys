@@ -36,7 +36,7 @@
 
 | 이름 | 글꼴 | 크기 | 용도 |
 | --- | --- | --- | --- |
-| Giant | Poppins 700 | 가로 `min(7vw, 10svh)` / 세로 `min(17vw, 12svh)` | 브랜드 글자 BYEOT. |
+| Giant | Poppins 700 | `clamp(14px, 1.6vw, 22px)` | 브랜드 글자 BYEOT. |
 | Title | Poppins 700 | clamp(28px, 3.6vw, 56px) | 카테고리 이름 (Concept. 등) |
 | Number | Poppins 600 | clamp(12px, 1.1vw, 16px) | 오른쪽 번호 01–04 |
 | Micro | Poppins 500–600 | 10px | 메뉴(Demo / Live / USB, On / Off), 안내 |
@@ -71,6 +71,6 @@
 
 ## 반응형
 
-- 가로 화면: 레퍼런스 레이아웃 (조명 가로 37%, 카테고리 이름 가로 67%, 양옆 네모와 번호)
+- 가로 화면: BYEOT.은 왼쪽 아래 습도 표시 위 (조명 가로 37%, 카테고리 이름 가로 67%, 양옆 네모와 번호)
 - 세로 화면(가로 ≤ 세로): BYEOT. 위, 조명 가운데, 카테고리 이름 아래. 카드는 옆으로 넘김
 - 390px에서 가로 스크롤이 없어야 한다.
