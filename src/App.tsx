@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import Cards from "./components/Cards"
-import Lamp3D from "./components/Lamp3D"
+import LampPhoto from "./components/LampPhoto"
 import { HW, type LinkStatus, type Source } from "./lib/lamp"
 import { useLamp } from "./lib/useLamp"
 import { CATEGORIES, PRODUCT } from "./product"
@@ -68,7 +68,7 @@ export default function App() {
     const title = cue?.parentElement
     if (!atStart || !stage || !cue || !title) return
 
-    const panels = stage.querySelectorAll(".l-panel")
+    const panels = stage.querySelectorAll(".l-photo")
     let frame = 0
     const placeCue = () => {
       frame = 0
@@ -167,12 +167,11 @@ export default function App() {
         </p>
 
         <div className="stage-lamp" ref={lampStageRef}>
-          <Lamp3D
-            panels={state.panels}
-            active={active}
+          <LampPhoto
+            src={media("lamp.webp")}
             onOpen={() => setOpenCategory(active)}
             onBreath={lamp.setBreathing}
-            label={`${category.title} 패널. 눌러서 카드 열기, 길게 눌러 숨 불기`}
+            label={`${category.title} 카드 열기. 길게 누르면 숨 불기`}
           />
           <p className="stage-hint">
             <span className="stage-touch-hint">{lamp.source === "demo" ? "Tap the panel / " : "Tap the panel"}</span>
