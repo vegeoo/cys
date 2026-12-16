@@ -36,7 +36,7 @@
 
 | 이름 | 글꼴 | 크기 | 용도 |
 | --- | --- | --- | --- |
-| Giant | Poppins 700 | 12.5vw | 배경 글자 BYEOT. |
+| Giant | Poppins 700 | 가로 `min(7vw, 10svh)` / 세로 `min(17vw, 12svh)` | 브랜드 글자 BYEOT. |
 | Title | Poppins 700 | clamp(28px, 3.6vw, 56px) | 카테고리 이름 (Concept. 등) |
 | Number | Poppins 600 | clamp(12px, 1.1vw, 16px) | 오른쪽 번호 01–04 |
 | Micro | Poppins 500–600 | 10px | 메뉴(Demo / Live / USB, On / Off), 안내 |
