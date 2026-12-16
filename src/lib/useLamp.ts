@@ -3,6 +3,7 @@ import {
   HW,
   INITIAL_STATE,
   DEMO_BASE_HUMIDITY,
+  DEMO_TEMPERATURE,
   levelFromHumidity,
   stateFromLevel,
   type LampState,
@@ -55,7 +56,7 @@ export function useLamp(): LampController {
       openSince.current = null
     }
     const level = autoClosed ? 0 : raw
-    setState(stateFromLevel(demoHumidity, level, demoPower))
+    setState(stateFromLevel(demoHumidity, level, demoPower, DEMO_TEMPERATURE))
     if (level > 0 && demoPower && openSince.current === null) openSince.current = Date.now()
   }, [source, demoHumidity, demoPower, autoClosed])
 
@@ -109,11 +110,14 @@ export function useLamp(): LampController {
       return
     }
 
+    setState(stateFromLevel(null, 0, true))
+
     if (next === "cloud") {
       if (!CLOUD_AVAILABLE) {
         setStatus("unsupported")
         return
       }
+      cloud.current = { humidity: null, level: 0, power: true }
       await connectCloud({
         onHumidity: (value) => {
           cloud.current.humidity = value

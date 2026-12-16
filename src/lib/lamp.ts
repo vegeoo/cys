@@ -32,6 +32,7 @@ export const HW = {
 } as const
 
 export const DEMO_BASE_HUMIDITY = 45
+export const DEMO_TEMPERATURE = 24
 
 export function clamp01(value: number) {
   return Math.min(1, Math.max(0, value))
@@ -66,7 +67,7 @@ export function stateFromLevel(
   }
 }
 
-export const INITIAL_STATE: LampState = stateFromLevel(DEMO_BASE_HUMIDITY, 0, true)
+export const INITIAL_STATE: LampState = stateFromLevel(DEMO_BASE_HUMIDITY, 0, true, DEMO_TEMPERATURE)
 
 // 아두이노 한 줄: DATA,습도,온도,레벨%,LED밝기,전원,패널1%,패널2%,패널3%,패널4%
 export function parseDataLine(line: string): LampState | null {

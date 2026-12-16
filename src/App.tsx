@@ -65,7 +65,11 @@ export default function App() {
 
   const closeCards = useCallback(() => setOpenCategory(null), [])
   const category = CATEGORIES[active]
-  const humidity = state.humidity === null ? "–" : `${Math.round(state.humidity)}%`
+  const hasReadings = lamp.source === "demo" || lamp.status === "connected"
+  const readings = [
+    { label: "온도", value: hasReadings && state.temperature !== null ? `${state.temperature.toFixed(1)}°C` : null },
+    { label: "습도", value: hasReadings && state.humidity !== null ? `${Math.round(state.humidity)}%` : null },
+  ]
 
   return (
     <div
@@ -140,12 +144,14 @@ export default function App() {
               {category.title}.
             </button>
           </h1>
-          <span className="title-bar" />
-        </div>
-
-        <div className="corner-left">
-          <span>Humidity</span>
-          <strong>{humidity}</strong>
+          <dl className="stage-readings" aria-label={lamp.source === "demo" ? "데모 센서 값" : "센서 측정값"}>
+            {readings.map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value ?? <span aria-label="측정값 없음">—</span>}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         <nav className="bottom-nav" aria-label="조명 전원">

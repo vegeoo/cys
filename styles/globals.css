@@ -237,14 +237,16 @@
   .side-numbers button[aria-current="true"] { color: var(--text); }
 
   .giant {
-    bottom: calc(1.6vh + var(--space-8));
-    left: var(--edge);
+    top: 50%;
+    left: 3.5vw;
+    z-index: 1;
     color: rgba(var(--text-rgb), 0.68);
     font-size: var(--text-giant);
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1;
     white-space: nowrap;
+    transform: translateY(-52%);
     pointer-events: none;
   }
 
@@ -288,32 +290,22 @@
     from { opacity: 0; transform: translateX(var(--space-6)); }
   }
 
-  .title-bar {
-    display: block;
-    width: 3.1vw;
-    height: 3px;
-    margin-top: 1vw;
-    background: var(--leaf);
-  }
-
-  .corner-left {
-    bottom: 1.6vh;
-    left: var(--edge);
+  .stage-readings {
     display: flex;
-    flex-direction: column;
-    line-height: 1.2;
-  }
-
-  .corner-left span {
-    color: rgba(var(--text-rgb), 0.5);
-    font-size: 8px;
-    font-weight: 500;
-  }
-
-  .corner-left strong {
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    margin-top: var(--space-4);
+    color: var(--text);
+    font-family: var(--font-kr);
     font-size: var(--text-sm);
-    font-weight: 500;
-    letter-spacing: 0.02em;
+    line-height: 1.35;
+  }
+
+  .stage-readings dd {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
 
   .corner-right {
@@ -882,7 +874,8 @@
   @media (max-aspect-ratio: 1/1) {
     .giant {
       top: 9svh;
-      bottom: auto;
+      left: 4vw;
+      transform: none;
     }
 
     .stage-lamp { top: 45svh; left: 50%; }
@@ -896,7 +889,7 @@
     }
 
     .title { font-size: clamp(32px, 9vw, 56px); }
-    .title-bar { width: 44px; margin-top: var(--space-3); }
+    .stage-readings { margin-top: var(--space-3); }
 
     .top-nav { top: var(--space-3); gap: var(--space-8); }
 
@@ -910,9 +903,6 @@
       transform: translateX(-50%);
       white-space: nowrap;
     }
-
-    .corner-left span { font-size: var(--text-micro); }
-    .corner-left strong { font-size: 18px; }
 
     .deck-row {
       max-width: 100vw;
