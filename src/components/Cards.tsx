@@ -135,9 +135,7 @@ export default function Cards({ category, state, light, onClose }: Props) {
           </svg>
         </button>
         <div className="deck-row" role="region" aria-label="상세정보 카드 목록" tabIndex={0}>
-        {category.cards.map((card: Card, i) => {
-          const dot = card.live ? live[card.live] : card.dot
-          return (
+        {category.cards.map((card: Card, i) => (
             <article className="ticket" key={card.code} style={{ "--i": i } as CSSProperties}>
               <div className="ticket-top">
                 <CardVisual visual={card.visual} live={live} />
@@ -149,9 +147,6 @@ export default function Cards({ category, state, light, onClose }: Props) {
                   <span>{card.tag}</span>
                   <span>{card.live ? liveText(card.live, live) : card.meta}</span>
                 </p>
-                <div className="ticket-line" style={{ "--dot": dot } as CSSProperties}>
-                  <span />
-                </div>
                 <p className="ticket-text">{card.body}</p>
                 {card.rows && (
                   <dl className="ticket-rows">
@@ -166,8 +161,7 @@ export default function Cards({ category, state, light, onClose }: Props) {
                 <p className="ticket-foot">{card.foot}</p>
               </div>
             </article>
-          )
-        })}
+        ))}
         </div>
       </div>
     </dialog>

@@ -802,26 +802,8 @@
     text-transform: uppercase;
   }
 
-  .ticket-line {
-    position: relative;
-    height: 1px;
-    margin: var(--space-4) 0 var(--space-6);
-    background: linear-gradient(90deg, transparent, var(--ink-soft) 8%, var(--ink-soft) 92%, transparent);
-  }
-
-  .ticket-line span {
-    position: absolute;
-    top: -3px;
-    left: calc(8% + var(--dot) * 84%);
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--ink-soft);
-    transform: translateX(-50%);
-    transition: left var(--duration-light) var(--ease-light);
-  }
-
   .ticket-text {
+    margin-top: var(--space-4);
     font-size: var(--text-xs);
     line-height: 1.6;
   }
