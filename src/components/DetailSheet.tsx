@@ -62,9 +62,9 @@ export default function DetailSheet({ category, state, source, hasReadings, onCl
         <div className="label-stack" role="region" aria-label="상세정보 목록" tabIndex={0}>
           {category.details.map(({ title, body, rows, reading }, i) => (
             <article className="detail-label" key={title} aria-labelledby={`detail-title-${i}`}>
-              <span className="label-index" aria-hidden="true">{i + 1}</span>
+              <span className="label-index" aria-hidden="true">{String(i + 1).padStart(2, "0")}.</span>
               <div className="label-copy">
-                <h2 id={`detail-title-${i}`}>{title}</h2>
+                <h2 id={`detail-title-${i}`} lang="en">{title}</h2>
                 {body && <p>{body}</p>}
                 {rows && (
                   <dl>
