@@ -326,7 +326,7 @@
     .scroll-cue {
       top: 50%;
       right: auto;
-      left: calc(var(--scroll-left) - var(--stage-copy-left));
+      left: calc(var(--scroll-left) - var(--stage-copy-left) - min(1.5vw, var(--lamp-height) * 0.02 + 5px));
       width: max-content;
       translate: 0 -50%;
     }
