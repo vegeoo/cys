@@ -1,6 +1,6 @@
 # 볕 BYEOT 디자인 토큰
 
-모든 색, 글꼴, 간격, 모서리, 움직임은 `styles/globals.css`에서 정의한다. 웹사이트의 'Design System' 카드에는 화면에 적용한 이유를 설명한다.
+모든 색, 글꼴, 간격, 모서리, 움직임은 `styles/globals.css`의 CSS 변수로만 정의한다. 컴포넌트 안에 색이나 글꼴을 직접 쓰지 않는다. 웹사이트의 'Design System' 카드도 같은 값을 보여 준다.
 
 ## 색
 
@@ -39,14 +39,13 @@
 | Giant | Poppins 700 | `clamp(14px, 1.6vw, 22px)` | 브랜드 글자 BYEOT. |
 | Title | Poppins 700 | clamp(28px, 3.6vw, 56px) | 카테고리 이름 (Concept. 등) |
 | Number | Poppins 600 | clamp(12px, 1.1vw, 16px) | 오른쪽 번호 01–04 |
-| Menu | Poppins / Pretendard 600 | 14px | 연결 방식, 조명 전원 |
+| Micro | Poppins 500–600 | 10px | 메뉴(Demo / Live / USB, On / Off), 안내 |
 | Readings | Poppins 400 / 700 | 14px / 18px | 온도·습도 라벨 / 값 |
-| Detail title | Poppins 700 | 18–26px | 영문 상세정보 라벨 제목 |
-| Detail body | Poppins / Pretendard 400 | 14–16px | 상세정보 설명, 사양 |
-| Detail number | Poppins 400 | 17–24px | 라벨 순서 |
+| Card title | Poppins 700 | 19px | 카드 제목 (SENSE 01 등) |
+| Card | Poppins 400 | 12px | 카드 태그, 본문, 표 |
 | Korean | Pretendard | 글자 크기와 굵기는 위를 따름 | 한글은 위 글꼴에서 Pretendard로 표시 |
 
-- 첫 화면과 상세정보 라벨은 같은 글꼴(`@fontsource/poppins`, `pretendard`)을 사용한다.
+- 글꼴은 npm 패키지(`@fontsource/poppins`, `@fontsource/roboto-mono`, `pretendard`)로 넣어 외부 요청이 없다.
 
 ## 간격
 
@@ -58,7 +57,8 @@
 
 | 토큰 | 값 | 용도 |
 | --- | --- | --- |
-| `--radius-panel` | 3px | 아크릴 패널 |
+| `--radius-panel` | 3px | 아크릴 패널, 색 견본 |
+| `--radius-card` | 14px | 티켓 카드 |
 
 ## 움직임 (하드웨어와 같은 값)
 
@@ -73,6 +73,5 @@
 ## 반응형
 
 - 가로 화면: BYEOT.은 왼쪽 가운데, 온도와 습도는 오른쪽 카테고리 제목 아래 (조명 가로 37%, 카테고리 이름 가로 67%)
-- 세로 화면(가로 ≤ 세로): BYEOT. 위, 조명 가운데, 카테고리 이름 아래.
-- 상세정보: 반투명하고 흐릿한 기존 화면 위에 종이 질감 라벨을 세로로 쌓음. 화면이 낮으면 라벨 목록만 세로로 스크롤함.
+- 세로 화면(가로 ≤ 세로): BYEOT. 위, 조명 가운데, 카테고리 이름 아래. 카드는 옆으로 넘김
 - 390px에서 가로 스크롤이 없어야 한다.

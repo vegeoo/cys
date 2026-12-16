@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
-import DetailSheet from "./components/DetailSheet"
+import Cards from "./components/Cards"
 import Lamp3D from "./components/Lamp3D"
 import { HW, type LinkStatus, type Source } from "./lib/lamp"
 import { useLamp } from "./lib/useLamp"
@@ -8,8 +8,8 @@ import { CATEGORIES, PRODUCT } from "./product"
 const media = (file: string) => `${import.meta.env.BASE_URL}media/${file}`
 
 const SOURCES: { id: Source; label: string }[] = [
-  { id: "demo", label: "데모" },
-  { id: "cloud", label: "실시간" },
+  { id: "demo", label: "Demo" },
+  { id: "cloud", label: "Live" },
   { id: "usb", label: "USB" },
 ]
 
@@ -171,11 +171,12 @@ export default function App() {
             panels={state.panels}
             active={active}
             onOpen={() => setOpenCategory(active)}
-            onBreath={lamp.source === "demo" ? lamp.setBreathing : undefined}
-            label={`${category.title} 상세정보 열기${lamp.source === "demo" ? ". 길게 누르거나 스페이스바를 누르면 습도가 올라요" : ""}`}
+            onBreath={lamp.setBreathing}
+            label={`${category.title} 패널. 눌러서 카드 열기, 길게 눌러 숨 불기`}
           />
           <p className="stage-hint">
-            {lamp.source === "demo" ? "조명 모형을 길게 눌러 습도를 올려 보세요" : "화면 속 조명 모형"}
+            <span className="stage-touch-hint">{lamp.source === "demo" ? "Tap the panel / " : "Tap the panel"}</span>
+            {lamp.source === "demo" ? "Hold to breathe" : null}
           </p>
         </div>
 
@@ -188,14 +189,14 @@ export default function App() {
           <dl className="stage-readings" aria-label={lamp.source === "demo" ? "데모 센서 값" : "센서 측정값"}>
             {readings.map(({ label, value }) => (
               <div key={label}>
-                <dt>{lamp.source === "demo" ? `데모 ${label}` : label}</dt>
-                <dd>{value ?? <span className="reading-missing">측정값 없음</span>}</dd>
+                <dt>{label}</dt>
+                <dd>{value ?? <span aria-label="측정값 없음">—</span>}</dd>
               </div>
             ))}
           </dl>
           {atStart && (
             <div className="scroll-cue" ref={scrollCueRef}>
-              <span>둘러보기</span>
+              <span>scroll</span>
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M8 2.5v10m-4-4 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
@@ -205,10 +206,11 @@ export default function App() {
 
         <nav className="bottom-nav" aria-label="조명 전원">
           <button type="button" aria-pressed={state.power} onClick={() => !state.power && lamp.togglePower()}>
-            켜기
+            On
           </button>
+          <span aria-hidden="true">/</span>
           <button type="button" aria-pressed={!state.power} onClick={() => state.power && lamp.togglePower()}>
-            끄기
+            Off
           </button>
         </nav>
 
@@ -224,11 +226,10 @@ export default function App() {
         ))}
       </div>
 
-      <DetailSheet
+      <Cards
         category={openCategory === null ? null : CATEGORIES[openCategory]}
         state={state}
-        source={lamp.source}
-        hasReadings={hasReadings}
+        light={light}
         onClose={closeCards}
       />
     </div>
