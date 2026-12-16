@@ -119,11 +119,11 @@ export const CATEGORIES: readonly Category[] = [
     title: "Specs",
     cards: [
       {
-        code: "FRAME 01",
+        code: "01 FRAME",
         tag: "[구조]",
         meta: "SIZE TBD",
         visual: "frame",
-        body: "알루미늄 프로파일 프레임에 젖빛 아크릴 패널 네 장, 안쪽에 그린 아크릴 갓.",
+        body: "알루미늄 프로파일 프레임에 젖빛 아크릴 패널\n네 장, 안쪽에 그린 아크릴 갓.",
         rows: [
           ["크기", "측정 예정"],
           ["패널", "젖빛 아크릴 × 4"],
@@ -132,7 +132,7 @@ export const CATEGORIES: readonly Category[] = [
         foot: "ALUMINUM / ACRYLIC",
       },
       {
-        code: "LIGHT 02",
+        code: "02 LIGHT",
         tag: "[빛]",
         meta: "MAX 255",
         visual: "orb",
@@ -145,7 +145,7 @@ export const CATEGORIES: readonly Category[] = [
         foot: "LED / 5V",
       },
       {
-        code: "MOTION 03",
+        code: "03 MOTION",
         tag: "[구동]",
         meta: "2.8 SEC",
         visual: "panels",
@@ -158,7 +158,7 @@ export const CATEGORIES: readonly Category[] = [
         foot: "SERVO / PCA9685",
       },
       {
-        code: "STATES 04",
+        code: "04 STATES",
         tag: "[상태]",
         meta: "4 STATES",
         visual: "states",
@@ -178,7 +178,7 @@ export const CATEGORIES: readonly Category[] = [
     title: "Design System",
     cards: [
       {
-        code: "COLOR 01",
+        code: "01 COLOR",
         tag: "[색]",
         meta: "8 TOKENS",
         visual: "colors",
@@ -186,7 +186,7 @@ export const CATEGORIES: readonly Category[] = [
         foot: "MIST / FROST / LEAF / GLOW",
       },
       {
-        code: "TYPE 02",
+        code: "02 TYPE",
         tag: "[글꼴]",
         meta: "3 FAMILIES",
         visual: "type",
@@ -199,7 +199,7 @@ export const CATEGORIES: readonly Category[] = [
         foot: "POPPINS / MONO / PRETENDARD",
       },
       {
-        code: "SPACING 03",
+        code: "03 SPACING",
         tag: "[간격]",
         meta: "4 PX GRID",
         visual: "spacing",
