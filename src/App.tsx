@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react"
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import Cards from "./components/Cards"
 import Lamp3D from "./components/Lamp3D"
 import { HW, type LinkStatus, type Source } from "./lib/lamp"
@@ -32,6 +32,8 @@ export default function App() {
 
   const pageRef = useRef<HTMLDivElement | null>(null)
   const snapRef = useRef<HTMLDivElement | null>(null)
+  const lampStageRef = useRef<HTMLDivElement | null>(null)
+  const scrollCueRef = useRef<HTMLDivElement | null>(null)
   const [active, setActive] = useState(0)
   const [atStart, setAtStart] = useState(true)
   const [openCategory, setOpenCategory] = useState<number | null>(null)
@@ -59,6 +61,49 @@ export default function App() {
       cancelAnimationFrame(frame)
     }
   }, [])
+
+  useLayoutEffect(() => {
+    const stage = lampStageRef.current
+    const cue = scrollCueRef.current
+    const title = cue?.parentElement
+    if (!atStart || !stage || !cue || !title) return
+
+    const panels = stage.querySelectorAll(".l-panel")
+    let frame = 0
+    const placeCue = () => {
+      frame = 0
+      const titleBounds = title.getBoundingClientRect()
+      const y = (titleBounds.top + titleBounds.bottom) / 2
+      let rightEdge = 0
+
+      panels.forEach((panel) => {
+        const bounds = panel.getBoundingClientRect()
+        if (bounds.top <= y && bounds.bottom >= y) rightEdge = Math.max(rightEdge, bounds.right)
+      })
+
+      if (rightEdge) {
+        cue.style.setProperty("--panel-edge-offset", `${rightEdge - titleBounds.left}px`)
+      }
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(placeCue)
+    }
+    const observer = new ResizeObserver(schedule)
+    observer.observe(stage)
+    observer.observe(title)
+    stage.addEventListener("transitionend", schedule)
+    window.addEventListener("resize", schedule)
+    window.addEventListener("scroll", schedule, { passive: true })
+    placeCue()
+
+    return () => {
+      observer.disconnect()
+      stage.removeEventListener("transitionend", schedule)
+      window.removeEventListener("resize", schedule)
+      window.removeEventListener("scroll", schedule)
+      cancelAnimationFrame(frame)
+    }
+  }, [atStart])
 
   const goTo = (index: number) => {
     const step = snapRef.current?.offsetHeight || window.innerHeight
@@ -127,7 +172,7 @@ export default function App() {
           {PRODUCT.latin}.
         </p>
 
-        <div className="stage-lamp">
+        <div className="stage-lamp" ref={lampStageRef}>
           <Lamp3D
             panels={state.panels}
             active={active}
@@ -156,7 +201,7 @@ export default function App() {
             ))}
           </dl>
           {atStart && (
-            <div className="scroll-cue">
+            <div className="scroll-cue" ref={scrollCueRef}>
               <span>scroll</span>
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M8 2.5v10m-4-4 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
