@@ -61,10 +61,10 @@ const bool REVERSE[NUM_PANELS] = { true, true, true, true };    // 4개 모두 �
 
 // 움직이는 범위 = 닫힌 위치에서 서보를 푼 시간 (ms)
 const long MIN_OPEN_MS[NUM_PANELS] = { 0, 0, 0, 0 };            // 최하 (가장 닫힌 위치)
-const long MAX_OPEN_MS[NUM_PANELS] = { 3500, 3500, 3500, 3500 }; // 최대 (가장 열린 위치) ← 보면서 조정
+const long MAX_OPEN_MS[NUM_PANELS] = { 400, 400, 400, 400 };     // 최대 (가장 열린 위치) ← 보면서 100씩 조정
 const float CLOSE_SCALE[NUM_PANELS] = { 1.0, 1.0, 1.0, 1.0 };   // 닫을 때 시간 배율 (덜 닫히면 1.1, 1.2 …)
 
-const unsigned long STEP_MS = 400;    // 이보다 작은 변화는 무시 (한 번에 크게 움직이게)
+const unsigned long STEP_MS = 100;    // 이보다 작은 변화는 무시
 const unsigned long JOG_MS  = 100;    // 수동 조정 1번에 움직이는 시간
 
 // =====================================================

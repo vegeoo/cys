@@ -67,7 +67,7 @@
 | `--duration-light` | 2000ms | LED 페이드 시간 `FADE_TIME` |
 | `--ease-light` | cubic-bezier(.45, 0, .55, 1) | LED 페이드의 S자 곡선 |
 | `--ease-panel` | linear | 서보의 일정한 회전 속도 |
-| 패널 시간 | 열림 100%당 3500ms, 패널 1→4 차례로 | `MAX_OPEN_MS`, 한 번에 한 장씩 |
+| 패널 시간 | 열림 100%당 400ms, 패널 1→4 차례로 | `MAX_OPEN_MS`, 한 번에 한 장씩 |
 | `--duration-control` | 180ms | 버튼, 메뉴 반응 |
 
 ## 반응형
