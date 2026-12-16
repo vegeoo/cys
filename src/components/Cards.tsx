@@ -147,7 +147,7 @@ export default function Cards({ category, state, light, onClose }: Props) {
                   <span>{card.tag}</span>
                   <span>{card.live ? liveText(card.live, live) : card.meta}</span>
                 </p>
-                <p className="ticket-text">{card.body}</p>
+                <p className="ticket-text whitespace-pre-line">{card.body}</p>
                 {card.rows && (
                   <dl className="ticket-rows">
                     {card.rows.map(([k, v]) => (

@@ -89,7 +89,7 @@ export const CATEGORIES: readonly Category[] = [
     title: "Scenario",
     cards: [
       {
-        code: "RAINY 01",
+        code: "01 RAINY",
         tag: "[장마철 원룸]",
         meta: "19:00 PM",
         visual: "rain",
@@ -97,7 +97,7 @@ export const CATEGORIES: readonly Category[] = [
         foot: "RH 78% / PANEL 70%",
       },
       {
-        code: "SHOWER 02",
+        code: "02 SHOWER",
         tag: "[욕실 앞]",
         meta: "07:10 AM",
         visual: "steam",
@@ -105,11 +105,11 @@ export const CATEGORIES: readonly Category[] = [
         foot: "RH 90% / PANEL 100%",
       },
       {
-        code: "LAUNDRY 03",
+        code: "03 LAUNDRY",
         tag: "[빨래 말리는 방]",
         meta: "23:00 PM",
         visual: "laundry",
-        body: "실내에 빨래를 널어 둔 밤. 열린 패널이 창문을 열 때라고 알려 줘요.",
+        body: "실내에 빨래를 널어 둔 밤. 열린 패널이 창문을\n열 때라고 알려 줘요.",
         foot: "RH 70% / PANEL 40%",
       },
     ],
