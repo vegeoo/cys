@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties } from "react"
+import { useLayoutEffect, useRef, type CSSProperties } from "react"
 import type { Card, Category, LiveKey, Visual } from "../product"
 import type { LampState } from "../lib/lamp"
 
@@ -91,18 +91,23 @@ type Props = {
 }
 
 export default function Cards({ category, state, light, onClose }: Props) {
-  useEffect(() => {
-    if (!category) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose()
-    }
-    window.addEventListener("keydown", onKey)
+  const dialogRef = useRef<HTMLDialogElement | null>(null)
+  const closeRef = useRef<HTMLButtonElement | null>(null)
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current
+    if (!category || !dialog) return
+    const previousFocus = document.activeElement
+    dialog.showModal()
+    closeRef.current?.focus({ preventScroll: true })
     document.documentElement.classList.add("is-locked")
+
     return () => {
-      window.removeEventListener("keydown", onKey)
+      dialog.close()
       document.documentElement.classList.remove("is-locked")
+      if (previousFocus instanceof HTMLElement) previousFocus.focus({ preventScroll: true })
     }
-  }, [category, onClose])
+  }, [category])
 
   if (!category) return null
 
@@ -113,9 +118,23 @@ export default function Cards({ category, state, light, onClose }: Props) {
   }
 
   return (
-    <div className="deck" role="dialog" aria-modal="true" aria-label={`${category.title} 카드`}>
-      <button type="button" className="deck-backdrop" aria-label="카드 닫기" onClick={onClose} />
-      <div className="deck-row">
+    <dialog
+      ref={dialogRef}
+      className="deck"
+      aria-label={`${category.title} 카드`}
+      onCancel={(event) => {
+        event.preventDefault()
+        onClose()
+      }}
+    >
+      <div className="deck-backdrop" aria-hidden="true" onClick={onClose} />
+      <div className="deck-shell">
+        <button type="button" ref={closeRef} className="deck-close" aria-label="상세정보 전체 닫기" onClick={onClose}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+          </svg>
+        </button>
+        <div className="deck-row" role="region" aria-label="상세정보 카드 목록" tabIndex={0}>
         {category.cards.map((card: Card, i) => {
           const dot = card.live ? live[card.live] : card.dot
           return (
@@ -145,14 +164,12 @@ export default function Cards({ category, state, light, onClose }: Props) {
                   </dl>
                 )}
                 <p className="ticket-foot">{card.foot}</p>
-                <button type="button" className="ticket-close" onClick={onClose}>
-                  [×] CLOSE
-                </button>
               </div>
             </article>
           )
         })}
+        </div>
       </div>
-    </div>
+    </dialog>
   )
 }
