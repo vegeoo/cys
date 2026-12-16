@@ -140,6 +140,8 @@
   /* ---------- 화면 틀 (레퍼런스 레이아웃) ---------- */
   .frame {
     --stage-center: 48%;
+    --lamp-center-x: 37vw;
+    --lamp-height: min(78vh, 120vw);
     position: fixed;
     inset: 0;
     z-index: 1;
@@ -257,7 +259,7 @@
 
   .stage-lamp {
     top: var(--stage-center);
-    left: 37%;
+    left: var(--lamp-center-x);
     transform: translate(-50%, -50%);
   }
 
@@ -305,6 +307,29 @@
   .stage-title {
     left: 67.3vw;
     width: 25vw;
+  }
+
+  @media (min-width: 800px) and (min-aspect-ratio: 11/10) {
+    .frame {
+      --lamp-height: min(78vh, 56vw);
+      /* The projected acrylic extends past the lamp's layout box. */
+      --scroll-left: calc(var(--lamp-center-x) + var(--lamp-height) * 0.55 + var(--space-2));
+      --stage-copy-left: max(67.3vw, calc(var(--scroll-left) + 4.5rem));
+    }
+
+    .stage-title {
+      left: var(--stage-copy-left);
+      right: max(4.5vw, var(--space-8));
+      width: auto;
+    }
+
+    .scroll-cue {
+      top: 50%;
+      right: auto;
+      left: calc(var(--scroll-left) - var(--stage-copy-left));
+      width: max-content;
+      translate: 0 -50%;
+    }
   }
 
   .title {
@@ -360,7 +385,7 @@
 
   /* ---------- 3D 조명: 네 면이 젖빛 아크릴 패널 ---------- */
   .lamp3d {
-    --H: min(78vh, 120vw);
+    --H: var(--lamp-height);
     --W: calc(var(--H) * 0.52);
     --spin: calc(var(--p) * -90deg - 24deg);
     position: relative;
