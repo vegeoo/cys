@@ -16,6 +16,17 @@ const PANEL_TEXTURES = ["front", "side"].map(
   (side) => `${import.meta.env.BASE_URL}media/lamp-panel-${side}.webp`,
 )
 
+const BOX_FACES = ["front", "back", "left", "right", "top", "bottom"]
+const CORNERS = [[-1, -1], [-1, 1], [1, -1], [1, 1]] as const
+
+function FrameProfile({ part, style }: { part: string; style?: CSSProperties }) {
+  return (
+    <div className={`l-profile l-profile--${part}`} style={style}>
+      {BOX_FACES.map((face) => <span className={`l-profile-face l-profile-face--${face}`} key={face} />)}
+    </div>
+  )
+}
+
 // 실물 렌더로 질감을 입힌 3D 조명. 스크롤(--p)에 따라 실제로 돌아가고, 패널은 습할수록 위쪽이 열린다.
 export default function LampTurntable({ panels, active, onOpen, onBreath, label }: Props) {
   const timing = usePanelTiming(panels)
@@ -82,13 +93,15 @@ export default function LampTurntable({ panels, active, onOpen, onBreath, label 
       <div className="l-glow" aria-hidden="true" />
       <div className="rig" aria-hidden="true">
         {/* 윗판과 알루미늄 프레임 */}
-        <div className="l-plate" />
+        <FrameProfile part="lid" />
+        {CORNERS.map(([x, z]) => {
+          const position = { "--x": x, "--z": z } as CSSProperties
+          return (
+            <FrameProfile key={`${x}:${z}`} part="post" style={position} />
+          )
+        })}
         {SIDES.map((i) => (
-          <div key={`top${i}`} className="l-part" style={k(i)}>
-            <div className="l-plate-edge" />
-            <div className="l-post" />
-            <div className="l-bar" />
-          </div>
+          <FrameProfile key={`rail${i}`} part="rail" style={k(i)} />
         ))}
 
         {/* 안쪽 그린 아크릴 (패널이 열리면 보인다) */}
@@ -117,18 +130,11 @@ export default function LampTurntable({ panels, active, onOpen, onBreath, label 
           </div>
         ))}
 
-        {/* 기둥 */}
-        {SIDES.map((i) => (
-          <div key={`stem${i}`} className="l-stem" style={k(i)} />
+        {/* 받침 안쪽에 맞물리는 하부 기둥 */}
+        {CORNERS.map(([x, z]) => (
+          <FrameProfile key={`foot${x}:${z}`} part="stem" style={{ "--x": x, "--z": z } as CSSProperties} />
         ))}
-
-        {/* 렌더와 같은 좁은 알루미늄 받침 */}
-        <div className="l-tray-top" />
-        {SIDES.map((i) => (
-          <div key={`tray${i}`} className="l-tray-side" style={k(i)}>
-            <span className="l-shade" />
-          </div>
-        ))}
+        <FrameProfile part="base" />
       </div>
       <span className="l-panel-hint" aria-hidden="true">Click the panel</span>
     </div>
