@@ -198,14 +198,6 @@ export const CATEGORIES: readonly Category[] = [
         ],
         foot: "POPPINS / MONO / PRETENDARD",
       },
-      {
-        code: "03 SPACING",
-        tag: "[간격]",
-        meta: "4 PX GRID",
-        visual: "spacing",
-        body: "모든 간격은 4px의 배수예요.",
-        foot: "4 / 8 / 16 / 24 / 32 / 48 / 64",
-      },
     ],
   },
 ]

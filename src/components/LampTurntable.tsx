@@ -11,10 +11,11 @@ type Props = {
 
 const HOLD_MS = 220
 const SIDES = [0, 1, 2, 3]
-// 사용자가 제공한 렌더에서 원근을 펴서 만든 두 패널 질감.
-const PANEL_TEXTURES = ["front", "side"].map(
-  (side) => `${import.meta.env.BASE_URL}media/lamp-panel-${side}.webp`,
-)
+// 원본 렌더에서 가져온 두 면의 나사 위치.
+const PANEL_FASTENERS = [
+  [[175, 305], [176, 415]],
+  [[193, 294], [198, 400]],
+] as const
 
 const BOX_FACES = ["front", "back", "left", "right", "top", "bottom"]
 const CORNERS = [[-1, -1], [-1, 1], [1, -1], [1, 1]] as const
@@ -27,7 +28,7 @@ function FrameProfile({ part, style }: { part: string; style?: CSSProperties }) 
   )
 }
 
-// 실물 렌더로 질감을 입힌 3D 조명. 스크롤(--p)에 따라 실제로 돌아가고, 패널은 습할수록 위쪽이 열린다.
+// 스크롤(--p)에 따라 돌아가는 3D 조명. 패널은 습할수록 위쪽이 열린다.
 export default function LampTurntable({ panels, active, onOpen, onBreath, label }: Props) {
   const timing = usePanelTiming(panels)
   const holdTimer = useRef<number | null>(null)
@@ -144,7 +145,7 @@ export default function LampTurntable({ panels, active, onOpen, onBreath, label 
           <div key={`core${i}`} className="l-core" style={k(i)} />
         ))}
 
-        {/* 패널 4장: 각 면의 렌더를 질감으로 쓴다 */}
+        {/* 외부 패널과 나사 */}
         {SIDES.map((i) => (
           <div key={`face${i}`} className={i === active ? "l-face is-active" : "l-face"} style={k(i)}>
             <div
@@ -158,7 +159,14 @@ export default function LampTurntable({ panels, active, onOpen, onBreath, label 
               }
             >
               <span className="l-panel-center" ref={(node) => { panelCenters.current[i] = node }} />
-              <img className="l-tex" src={PANEL_TEXTURES[i % 2]} alt="" draggable={false} />
+              <svg className="l-panel-surface" viewBox="0 0 380 590" preserveAspectRatio="none">
+                {PANEL_FASTENERS[i % 2].map(([x, y]) => (
+                  <g key={y} transform={`translate(${x} ${y})`}>
+                    <circle r="10" fill="#a6ada8" stroke="#828c86" strokeWidth="1.25" />
+                    <path d="M-4 0h8M0-4v8" stroke="#58635c" strokeWidth="1.8" strokeLinecap="round" />
+                  </g>
+                ))}
+              </svg>
               <span className="l-panel-light" />
               <span className="l-shade" />
               <span className="l-num">{String(i + 1).padStart(2, "0")}</span>
