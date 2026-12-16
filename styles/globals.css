@@ -644,9 +644,9 @@
   }
 
   .deck::backdrop {
-    background: rgba(11, 10, 9, 0.86);
-    backdrop-filter: blur(13px);
-    -webkit-backdrop-filter: blur(13px);
+    background: rgba(243, 240, 231, 0.25);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
   }
 
   .deck-backdrop {
@@ -670,9 +670,13 @@
     justify-content: space-between;
     gap: var(--space-2);
     padding: 0 3px var(--space-2);
-    color: var(--label-paper);
     font-size: var(--text-sm);
     font-weight: 700;
+  }
+
+  .label-header p {
+    padding: 4px 8px;
+    background: var(--label-paper);
   }
 
   .deck-close {
@@ -680,12 +684,13 @@
     flex: 0 0 44px;
     min-height: 44px;
     place-items: center;
-    color: var(--label-paper);
+    color: var(--label-ink);
+    background: var(--label-paper);
   }
 
-  .deck-close:hover { background: #34312d; }
+  .deck-close:hover { background: #ded8c9; }
   .deck-close:focus-visible,
-  .label-stack:focus-visible { outline-color: var(--label-paper); outline-offset: -2px; }
+  .label-stack:focus-visible { outline-color: var(--label-ink); outline-offset: -2px; }
 
   .label-stack {
     display: grid;
