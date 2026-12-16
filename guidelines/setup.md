@@ -16,11 +16,11 @@ src/
   lib/device.ts       Supabase 실시간 연결
   lib/serial.ts       Web Serial(USB) 연결
   components/
-    LampPhoto.tsx     조명 실물 렌더 (누르면 카드, 길게 누르면 숨 불기)
+    LampTurntable.tsx 1~4면 실물 렌더 회전, 앞 패널 열림 (누르면 카드, 길게 누르면 숨 불기)
     Cards.tsx         티켓 모양 카드
   App.tsx             화면 틀, 스크롤 → 카테고리
 styles/globals.css    토큰과 스타일
-public/media/         배경 꽃 사진(bloom.jpg), 조명 렌더(lamp.webp)
+public/media/         배경 꽃 사진(bloom.jpg), 조명 1~4면 렌더(lamp-1~4.webp)
 hardware/lamp_full/   아두이노 코드
 bridge.py             아두이노 ↔ Supabase 브리지
 ```

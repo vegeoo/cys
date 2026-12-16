@@ -360,12 +360,12 @@
     scroll-snap-align: start;
   }
 
-  /* ---------- 조명: 실물 렌더 사진 ---------- */
+  /* ---------- 조명: 1~4면 실물 렌더, 스크롤하면 돌아간다 ---------- */
   .lamp3d {
     --H: var(--lamp-height);
     position: relative;
     height: var(--H);
-    aspect-ratio: 1010 / 1353;
+    aspect-ratio: 1500 / 2140;
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
@@ -375,38 +375,87 @@
 
   .lamp3d:focus-visible { outline-offset: var(--space-4); }
 
+  /* 면 하나: 지금 면(--p = --i)에서 멀어질수록 옆으로 돌며 사라진다 */
+  .l-view {
+    --d: calc(var(--p) - var(--i));
+    --ad: max(var(--d), calc(var(--d) * -1));
+    position: absolute;
+    inset: 0;
+    opacity: clamp(0, calc(1.15 - var(--ad) * 1.9), 1);
+    transform:
+      perspective(calc(var(--H) * 3))
+      translateX(calc(var(--d) * -20%))
+      rotateY(calc(var(--d) * -70deg));
+    pointer-events: none;
+  }
+
+  .l-view[data-active="true"] { z-index: 1; }
+
   .l-photo {
-    position: relative;
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
     filter: drop-shadow(0 calc(var(--H) * 0.02) calc(var(--H) * 0.03) rgba(var(--ink-rgb), 0.16));
     transition: filter var(--duration-light) var(--ease-light);
     -webkit-user-drag: none;
-    pointer-events: none;
   }
 
-  [data-power="off"] .l-photo {
-    filter: drop-shadow(0 calc(var(--H) * 0.02) calc(var(--H) * 0.03) rgba(var(--ink-rgb), 0.3)) brightness(0.6) saturate(0.8);
+  [data-power="off"] .l-photo,
+  [data-power="off"] .l-door img {
+    filter: brightness(0.6) saturate(0.8);
   }
 
   /* 볕: 습할수록 젖빛 패널 안쪽이 초록 빛으로 밝아진다 (사진 모양대로만 칠함) */
   .l-light {
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(30% 24% at 56% 34%, rgba(var(--glow-rgb), 0.95), rgba(var(--glow-rgb), 0) 100%),
-      radial-gradient(26% 26% at 30% 40%, rgba(var(--glow-rgb), 0.7), rgba(var(--glow-rgb), 0) 100%),
-      radial-gradient(22% 24% at 76% 40%, rgba(var(--glow-rgb), 0.7), rgba(var(--glow-rgb), 0) 100%);
+    background: radial-gradient(34% 26% at 50% 36%, rgba(var(--glow-rgb), 0.95), rgba(var(--glow-rgb), 0) 100%);
     mix-blend-mode: screen;
-    opacity: calc(var(--light) * 0.9);
+    opacity: calc(var(--light) * 0.85);
     -webkit-mask-size: 100% 100%;
     mask-size: 100% 100%;
     transition: opacity var(--duration-light) var(--ease-light);
-    pointer-events: none;
   }
 
   [data-power="off"] .l-light { opacity: 0; }
+
+  /* 앞 패널: 아래 모서리를 축으로 위쪽이 바깥으로 열린다 (서보와 같은 속도) */
+  .l-door {
+    position: absolute;
+    overflow: hidden;
+    transform-origin: 50% 100%;
+    transform: perspective(calc(var(--H) * 1.6)) rotateX(calc(var(--open) * -20deg));
+    transition: transform var(--panel-ms) var(--ease-panel) var(--panel-delay);
+  }
+
+  .l-door img {
+    position: absolute;
+    max-width: none;
+    transition: filter var(--duration-light) var(--ease-light);
+  }
+
+  .l-door-light {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(var(--glow-rgb), 0.7), rgba(var(--glow-rgb), 0.15) 70%, transparent);
+    box-shadow: inset 0 0 0 1px var(--glow);
+    opacity: 0;
+    transition: opacity var(--duration-control);
+  }
+
+  .l-num {
+    position: absolute;
+    bottom: 3%;
+    left: 6%;
+    color: rgba(var(--ink-rgb), 0.4);
+    font-family: var(--font-mono);
+    font-size: max(10px, calc(var(--H) * 0.016));
+  }
+
+  .l-view[data-active="true"] .l-num { color: var(--leaf); }
+  [data-power="off"] .l-num { color: rgba(var(--frost-rgb), 0.5); }
 
   /* 조명 뒤로 번지는 빛 */
   .l-glow {
@@ -430,6 +479,7 @@
 
   .l-panel-hint {
     position: absolute;
+    z-index: 2;
     top: 40%;
     left: 50%;
     width: max-content;
@@ -449,6 +499,17 @@
   @media (hover: hover) {
     .lamp3d:hover .l-panel-hint,
     .lamp3d:focus-visible .l-panel-hint { opacity: 1; }
+
+    .lamp3d:hover .l-view[data-active="true"] .l-door-light,
+    .lamp3d:focus-visible .l-view[data-active="true"] .l-door-light {
+      opacity: 1;
+      animation: panel-glow-pulse 950ms ease-in-out 3;
+    }
+  }
+
+  @keyframes panel-glow-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
   }
 
   /* ---------- 카드 (티켓) ---------- */
@@ -836,6 +897,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .scroll-cue { animation: none; }
+    .l-door-light { animation: none !important; }
 
     *, *::before, *::after {
       animation-duration: 1ms !important;

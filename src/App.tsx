@@ -1,11 +1,19 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import Cards from "./components/Cards"
-import LampPhoto from "./components/LampPhoto"
+import LampTurntable, { type LampFace } from "./components/LampTurntable"
 import { HW, type LinkStatus, type Source } from "./lib/lamp"
 import { useLamp } from "./lib/useLamp"
 import { CATEGORIES, PRODUCT } from "./product"
 
 const media = (file: string) => `${import.meta.env.BASE_URL}media/${file}`
+
+// 1~4면 실물 렌더와 각 면 앞 패널의 위치(%)
+const LAMP_FACES: readonly LampFace[] = [
+  { src: media("lamp-1.webp"), panel: [25.6, 16.5, 43.4, 48.7] },
+  { src: media("lamp-2.webp"), panel: [28, 18.9, 44, 46.5] },
+  { src: media("lamp-3.webp"), panel: [31, 15.1, 43, 49] },
+  { src: media("lamp-4.webp"), panel: [26, 11.9, 46, 47.7] },
+]
 
 const SOURCES: { id: Source; label: string }[] = [
   { id: "demo", label: "Demo" },
@@ -68,7 +76,7 @@ export default function App() {
     const title = cue?.parentElement
     if (!atStart || !stage || !cue || !title) return
 
-    const panels = stage.querySelectorAll(".l-photo")
+    const panels = stage.querySelectorAll('.l-view[data-active="true"] .l-photo')
     let frame = 0
     const placeCue = () => {
       frame = 0
@@ -167,11 +175,13 @@ export default function App() {
         </p>
 
         <div className="stage-lamp" ref={lampStageRef}>
-          <LampPhoto
-            src={media("lamp.webp")}
+          <LampTurntable
+            faces={LAMP_FACES}
+            panels={state.panels}
+            active={active}
             onOpen={() => setOpenCategory(active)}
             onBreath={lamp.setBreathing}
-            label={`${category.title} 카드 열기. 길게 누르면 숨 불기`}
+            label={`${category.title} 패널. 눌러서 카드 열기, 길게 눌러 숨 불기`}
           />
           <p className="stage-hint">
             <span className="stage-touch-hint">{lamp.source === "demo" ? "Tap the panel / " : "Tap the panel"}</span>
