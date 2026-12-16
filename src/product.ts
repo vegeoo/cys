@@ -147,7 +147,7 @@ export const CATEGORIES: readonly Category[] = [
       {
         code: "MOTION 03",
         tag: "[구동]",
-        meta: "0.4 SEC",
+        meta: "2.8 SEC",
         visual: "panels",
         body: "서보모터 네 개가 실과 드럼으로 패널을 한 장씩 열고 닫아요.",
         rows: [

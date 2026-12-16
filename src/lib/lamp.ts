@@ -27,7 +27,7 @@ export const HW = {
   lowOffset: 3, // 기준 습도 +3%부터 열림
   highOffset: 20, // 기준 습도 +20%에서 최대
   fadeMs: 2000, // LED 페이드 시간
-  panelFullMs: 400, // 패널이 끝까지 열리는 시간
+  panelFullMs: 2800, // 패널이 끝까지 열리는 시간
   holdMs: 8000, // 열린 뒤 자동으로 닫히기까지
 } as const
 
