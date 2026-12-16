@@ -50,7 +50,7 @@ const unsigned long FRAME_INTERVAL  = 20;
 // 배열 순서: 패널1, 패널2, 패널3, 패널4
 const uint8_t NUM_PANELS = 4;
 const bool    PANEL_ENABLED[NUM_PANELS] = { true, true, true, true };    // 연결한 패널만 true
-const uint8_t SERVO_CH[NUM_PANELS]      = { 4, 5, 15, 13 }; // PCA9685 자리 번호, 이 순서대로 움직임 (8번 줄은 센서 전원)
+const uint8_t SERVO_CH[NUM_PANELS]      = { 5, 4, 15, 13 }; // PCA9685 자리 번호, 이 순서대로 움직임 (8번 줄은 센서 전원)
 
 const int STOP_US[NUM_PANELS]  = { 1500, 1500, 1500, 1500 }; // 멈춤
 const int CLOSE_US[NUM_PANELS] = { 1400, 1400, 1400, 1400 }; // 실 감는 방향 (닫힘)
