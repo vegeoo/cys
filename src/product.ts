@@ -121,11 +121,11 @@ export const CATEGORIES: readonly Category[] = [
       {
         code: "01 FRAME",
         tag: "[구조]",
-        meta: "SIZE TBD",
+        meta: "360×160×160 mm",
         visual: "frame",
         body: "알루미늄 프로파일 프레임에 젖빛 아크릴 패널\n네 장, 안쪽에 그린 아크릴 갓.",
         rows: [
-          ["크기", "측정 예정"],
+          ["크기", "360 × 160 × 160 mm"],
           ["패널", "젖빛 아크릴 × 4"],
           ["프레임", "알루미늄 프로파일"],
         ],
