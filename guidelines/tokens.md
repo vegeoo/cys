@@ -39,7 +39,7 @@
 | Giant | Poppins 700 | `clamp(14px, 1.6vw, 22px)` | 브랜드 글자 BYEOT. |
 | Title | Poppins 700 | clamp(28px, 3.6vw, 56px) | 카테고리 이름 (Concept. 등) |
 | Number | Poppins 600 | clamp(12px, 1.1vw, 16px) | 오른쪽 번호 01–04 |
-| Micro | Poppins 500–600 | 10px | 메뉴(Demo / Live / USB, On / Off), 안내 |
+| Micro | Poppins 500–600 | 10px | 메뉴(Demo / Live / USB, Rendering Images), 안내 |
 | Readings | Poppins 400 / 700 | 14px / 18px | 온도·습도 라벨 / 값 |
 | Card title | Poppins 700 | 19px | 카드 제목 (SENSE 01 등) |
 | Card | Poppins 400 | 12px | 카드 태그, 본문, 표 |

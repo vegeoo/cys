@@ -201,3 +201,40 @@ export const CATEGORIES: readonly Category[] = [
     ],
   },
 ]
+
+// Rendering Images 페이지: 줄마다 사진 높이가 같도록 비율(가로/세로)을 함께 적는다
+export type RenderImage = { file: string; w: number; h: number; label: string; en: string }
+export type RenderRow = { section?: string; images: readonly RenderImage[] }
+
+export const RENDER_ROWS: readonly RenderRow[] = [
+  {
+    section: "In the room",
+    images: [
+      { file: "exhibition.webp", w: 1280, h: 1600, label: "전시 공간", en: "Exhibition" },
+      { file: "bedroom.webp", w: 872, h: 1018, label: "침실", en: "Bedroom" },
+    ],
+  },
+  {
+    images: [
+      { file: "studio.webp", w: 933, h: 658, label: "스튜디오", en: "Studio" },
+      { file: "passing.webp", w: 658, h: 658, label: "지나가는 사람", en: "Passing by" },
+      { file: "living.webp", w: 527, h: 658, label: "거실 선반", en: "Living room" },
+    ],
+  },
+  {
+    section: "Object",
+    images: [
+      { file: "product.webp", w: 1050, h: 1399, label: "제품", en: "Product" },
+      { file: "touch.webp", w: 439, h: 658, label: "윗판에 닿는 손", en: "Touch" },
+      { file: "top.webp", w: 1025, h: 1004, label: "윗판과 프레임", en: "Top plate" },
+    ],
+  },
+  {
+    section: "Details",
+    images: [
+      { file: "panel-edge.webp", w: 596, h: 1020, label: "패널 가장자리", en: "Panel edge" },
+      { file: "screws.webp", w: 787, h: 1017, label: "패널 나사", en: "Screws" },
+      { file: "inside.webp", w: 710, h: 1004, label: "프레임 안쪽", en: "Inside" },
+    ],
+  },
+]

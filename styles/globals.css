@@ -184,6 +184,8 @@
 
   .top-nav { top: calc(2vh - 7px); gap: 6.8vw; }
   .bottom-nav { bottom: 1.6vh; gap: var(--space-2); color: rgba(var(--text-rgb), 0.32); }
+  .frame .bottom-nav button { min-height: 44px; color: var(--text); }
+  .frame .bottom-nav button:hover { color: var(--leaf); }
 
   .top-nav button,
   .bottom-nav button {
@@ -1042,7 +1044,171 @@
     }
   }
 
+  /* ---------- Rendering Images 페이지 ---------- */
+  /* 열면 조명 화면은 흐려지고, 사진 페이지는 흐릿하다가 또렷해진다 */
+  .frame,
+  .bloom {
+    transition:
+      color var(--duration-light) var(--ease-light),
+      filter 600ms var(--ease-light),
+      opacity 600ms var(--ease-light);
+  }
+
+  [data-renders="open"] .frame,
+  [data-renders="open"] .bloom {
+    filter: blur(14px);
+    opacity: 0.35;
+  }
+
+  .renders {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgba(var(--frost-rgb), 0.92);
+    color: var(--ink);
+    animation: renders-in 700ms var(--ease-light) both;
+  }
+
+  .renders[data-state="closing"] {
+    animation: renders-out 600ms var(--ease-light) both;
+    pointer-events: none;
+  }
+
+  @keyframes renders-in {
+    from { opacity: 0; filter: blur(16px); }
+  }
+
+  @keyframes renders-out {
+    to { opacity: 0; filter: blur(16px); }
+  }
+
+  .renders-inner {
+    width: min(100% - var(--edge) * 2, 1240px);
+    margin: 0 auto;
+    padding-bottom: var(--space-16);
+  }
+
+  .renders-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 48px;
+    margin: 0 calc(var(--edge) * -1);
+    padding: 0 var(--edge);
+    background: rgba(var(--frost-rgb), 0.92);
+    font-size: var(--text-micro);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .renders-bar span { color: var(--ink-soft); }
+
+  .renders-bar button,
+  .renders-foot button {
+    min-height: 44px;
+    padding: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+  }
+
+  .renders-bar button:hover,
+  .renders-foot button:hover { color: var(--leaf); }
+
+  .renders-head { padding: var(--space-12) 0 var(--space-8); }
+
+  .renders-title {
+    font-size: clamp(36px, 5.2vw, 72px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  .renders-section { margin-top: var(--space-4); }
+  .renders-section + .renders-section .renders-section-title { margin-top: var(--space-12); }
+
+  .renders-section-title {
+    margin: 0 0 var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid rgba(var(--ink-rgb), 0.18);
+    color: var(--ink-soft);
+    font-size: var(--text-micro);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* 한 줄의 사진은 높이가 같다: 너비를 각 사진의 비율만큼 나눠 가진다 */
+  .renders-row {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .render {
+    flex: var(--ratio) 1 0;
+    min-width: 0;
+    margin: 0;
+    animation: render-in 800ms var(--ease-light) both;
+    animation-delay: calc(120ms + var(--n) * 50ms);
+  }
+
+  @keyframes render-in {
+    from { opacity: 0; filter: blur(10px); }
+  }
+
+  .render img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+    border-radius: var(--radius-panel);
+    background: var(--fog);
+  }
+
+  .render figcaption {
+    display: flex;
+    gap: var(--space-2);
+    align-items: baseline;
+    margin-top: var(--space-2);
+    font-family: var(--font-kr);
+    font-size: var(--text-xs);
+  }
+
+  .render-num,
+  .render-en {
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: var(--text-micro);
+  }
+
+  .render-en { margin-left: auto; text-transform: uppercase; }
+
+  .renders-foot {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-16);
+    font-size: var(--text-micro);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 720px) {
+    .renders-row { flex-wrap: wrap; }
+    .render { flex: 1 1 100%; }
+    .renders-head { padding: var(--space-8) 0 var(--space-6); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
+    .renders, .render { animation: none !important; }
+
     .scroll-cue { animation: none; }
     .l-panel::after { animation: none !important; }
 

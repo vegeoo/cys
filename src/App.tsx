@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import Cards from "./components/Cards"
+import RenderGallery from "./components/RenderGallery"
 import LampTurntable from "./components/LampTurntable"
 import { HW, type LinkStatus, type Source } from "./lib/lamp"
 import { useLamp } from "./lib/useLamp"
@@ -37,6 +38,33 @@ export default function App() {
   const [active, setActive] = useState(0)
   const [atStart, setAtStart] = useState(true)
   const [openCategory, setOpenCategory] = useState<number | null>(null)
+  // Rendering Images 페이지: 주소 #renders 와 함께 움직여 뒤로 가기도 된다
+  const [rendersOpen, setRendersOpen] = useState(() => window.location.hash === "#renders")
+  const [rendersMounted, setRendersMounted] = useState(rendersOpen)
+
+  useEffect(() => {
+    const onHash = () => {
+      const want = window.location.hash === "#renders"
+      setRendersOpen(want)
+      if (want) setRendersMounted(true)
+    }
+    window.addEventListener("hashchange", onHash)
+    return () => window.removeEventListener("hashchange", onHash)
+  }, [])
+
+  const openRenders = () => {
+    setOpenCategory(null)
+    window.history.pushState({ fromLamp: true }, "", "#renders")
+    setRendersOpen(true)
+    setRendersMounted(true)
+  }
+  const closeRenders = useCallback(() => {
+    if (window.location.hash !== "#renders") return
+    if (window.history.state?.fromLamp) window.history.back()
+    else window.history.replaceState(null, "", window.location.pathname + window.location.search)
+    setRendersOpen(false)
+  }, [])
+  const unmountRenders = useCallback(() => setRendersMounted(false), [])
 
   // 스크롤 한 화면 = 조명 90° 회전 = 다음 카테고리
   useEffect(() => {
@@ -124,6 +152,7 @@ export default function App() {
       className="page"
       data-power={state.power ? "on" : "off"}
       data-deck={openCategory === null ? "closed" : "open"}
+      data-renders={rendersOpen ? "open" : "closed"}
       style={{ "--light": light } as CSSProperties}
     >
       {/* 조명 뒤의 스튜디오 장면. 볕이 들수록 선명해진다. */}
@@ -204,13 +233,9 @@ export default function App() {
           )}
         </div>
 
-        <nav className="bottom-nav" aria-label="조명 전원">
-          <button type="button" aria-pressed={state.power} onClick={() => !state.power && lamp.togglePower()}>
-            On
-          </button>
-          <span aria-hidden="true">/</span>
-          <button type="button" aria-pressed={!state.power} onClick={() => state.power && lamp.togglePower()}>
-            Off
+        <nav className="bottom-nav" aria-label="페이지">
+          <button type="button" onClick={openRenders}>
+            Rendering Images
           </button>
         </nav>
 
@@ -232,6 +257,8 @@ export default function App() {
         light={light}
         onClose={closeCards}
       />
+
+      {rendersMounted && <RenderGallery open={rendersOpen} onClose={closeRenders} onClosed={unmountRenders} />}
     </div>
   )
 }
