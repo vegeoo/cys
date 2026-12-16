@@ -148,21 +148,15 @@ export default function App() {
           ))}
         </nav>
 
-        <nav className="side-marks" aria-label="카테고리">
+        <nav className="side-numbers" aria-label="카테고리 번호">
           {CATEGORIES.map((item, i) => (
             <button
               key={item.id}
               type="button"
-              aria-label={item.title}
+              aria-label={`${String(i + 1).padStart(2, "0")} ${item.title}`}
               aria-current={i === active}
               onClick={() => goTo(i)}
-            />
-          ))}
-        </nav>
-
-        <nav className="side-numbers" aria-label="카테고리 번호">
-          {CATEGORIES.map((item, i) => (
-            <button key={item.id} type="button" aria-current={i === active} onClick={() => goTo(i)}>
+            >
               {String(i + 1).padStart(2, "0")}
             </button>
           ))}

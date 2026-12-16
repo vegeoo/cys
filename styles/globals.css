@@ -198,28 +198,6 @@
   .top-nav button:hover,
   .bottom-nav button:hover { color: var(--text); }
 
-  /* 왼쪽 네모 4개 = 네 패널 */
-  .side-marks {
-    top: 50%;
-    left: var(--edge);
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    transform: translateY(-50%);
-  }
-
-  .side-marks button {
-    width: 9px;
-    height: 9px;
-    border: 1px solid rgba(var(--text-rgb), 0.28);
-    transition: background-color var(--duration-control), border-color var(--duration-control);
-  }
-
-  .side-marks button[aria-current="true"] {
-    border-color: var(--leaf);
-    background: var(--leaf);
-  }
-
   .side-numbers {
     top: 50%;
     right: var(--edge);
@@ -246,7 +224,7 @@
   }
 
   .giant {
-    left: 3.5vw;
+    left: var(--edge);
     z-index: 1;
     color: rgba(var(--text-rgb), 0.68);
     font-size: var(--text-giant);
@@ -1000,7 +978,6 @@
   @media (max-aspect-ratio: 1/1) {
     .giant {
       top: 9svh;
-      left: 4vw;
       transform: none;
     }
 
