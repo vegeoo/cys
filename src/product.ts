@@ -190,7 +190,7 @@ export const CATEGORIES: readonly Category[] = [
         tag: "[글꼴]",
         meta: "3 FAMILIES",
         visual: "type",
-        body: "제목은 Poppins, 카드는 Roboto Mono, 한글은 Pretendard.",
+        body: "제목은 Poppins, 카드는 Roboto Mono,\n한글은 Pretendard.",
         rows: [
           ["Display", "Poppins 700, 56px"],
           ["Card", "Roboto Mono 400, 15px"],
