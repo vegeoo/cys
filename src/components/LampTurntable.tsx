@@ -1,17 +1,7 @@
 import { useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react"
 import { usePanelTiming } from "../lib/useLamp"
 
-// 렌더 사진 안의 영역 (%): x, y, 너비, 높이
-type Rect = readonly [number, number, number, number]
-
-export type LampFace = {
-  src: string // 이 면을 정면에서 찍은 실물 렌더
-  panel: Rect // 앞 패널 영역 → 패널 면의 질감
-  tray: Rect // 받침 앞면 영역 → 받침 옆면의 질감
-}
-
 type Props = {
-  faces: readonly LampFace[]
   panels: readonly number[] // 패널 1~4 열림 0~1
   active: number // 지금 앞을 보는 면
   onOpen: () => void // 짧게 누르기: 카드 열기
@@ -21,28 +11,13 @@ type Props = {
 
 const HOLD_MS = 220
 const SIDES = [0, 1, 2, 3]
-
-// 렌더 사진의 일부를 잘라 면의 질감으로 쓴다
-function Crop({ src, rect }: { src: string; rect: Rect }) {
-  const [x, y, w, h] = rect
-  return (
-    <img
-      className="l-tex"
-      src={src}
-      alt=""
-      draggable={false}
-      style={{
-        left: `${(-x / w) * 100}%`,
-        top: `${(-y / h) * 100}%`,
-        width: `${(100 / w) * 100}%`,
-        height: `${(100 / h) * 100}%`,
-      }}
-    />
-  )
-}
+// 사용자가 제공한 렌더에서 원근을 펴서 만든 두 패널 질감.
+const PANEL_TEXTURES = ["front", "side"].map(
+  (side) => `${import.meta.env.BASE_URL}media/lamp-panel-${side}.webp`,
+)
 
 // 실물 렌더로 질감을 입힌 3D 조명. 스크롤(--p)에 따라 실제로 돌아가고, 패널은 습할수록 위쪽이 열린다.
-export default function LampTurntable({ faces, panels, active, onOpen, onBreath, label }: Props) {
+export default function LampTurntable({ panels, active, onOpen, onBreath, label }: Props) {
   const timing = usePanelTiming(panels)
   const holdTimer = useRef<number | null>(null)
   const holding = useRef(false)
@@ -103,8 +78,9 @@ export default function LampTurntable({ faces, panels, active, onOpen, onBreath,
       onKeyUp={onKeyUp}
       onContextMenu={(event) => event.preventDefault()}
     >
-      <div className="l-glow" />
-      <div className="rig">
+      <div className="l-float-shadow" aria-hidden="true" />
+      <div className="l-glow" aria-hidden="true" />
+      <div className="rig" aria-hidden="true">
         {/* 윗판과 알루미늄 프레임 */}
         <div className="l-plate" />
         {SIDES.map((i) => (
@@ -121,7 +97,7 @@ export default function LampTurntable({ faces, panels, active, onOpen, onBreath,
         ))}
 
         {/* 패널 4장: 각 면의 렌더를 질감으로 쓴다 */}
-        {faces.map((face, i) => (
+        {SIDES.map((i) => (
           <div key={`face${i}`} className={i === active ? "l-face is-active" : "l-face"} style={k(i)}>
             <div
               className="l-panel"
@@ -133,7 +109,7 @@ export default function LampTurntable({ faces, panels, active, onOpen, onBreath,
                 } as CSSProperties
               }
             >
-              <Crop src={face.src} rect={face.panel} />
+              <img className="l-tex" src={PANEL_TEXTURES[i % 2]} alt="" draggable={false} />
               <span className="l-panel-light" />
               <span className="l-shade" />
               <span className="l-num">{String(i + 1).padStart(2, "0")}</span>
@@ -146,22 +122,11 @@ export default function LampTurntable({ faces, panels, active, onOpen, onBreath,
           <div key={`stem${i}`} className="l-stem" style={k(i)} />
         ))}
 
-        {/* 받침: 윗면, 옆면(렌더 질감), 서보 4개 */}
+        {/* 렌더와 같은 좁은 알루미늄 받침 */}
         <div className="l-tray-top" />
-        {faces.map((face, i) => (
-          <div key={`tray${i}`} className="l-tray-side" style={k(i)}>
-            <Crop src={face.src} rect={face.tray} />
-            <span className="l-shade" />
-          </div>
-        ))}
         {SIDES.map((i) => (
-          <div key={`servo${i}`} className="l-servo" style={k(i)}>
-            <span className="s-front" />
-            <span className="s-back" />
-            <span className="s-left" />
-            <span className="s-right" />
-            <span className="s-top" />
-            <span className="s-drum" />
+          <div key={`tray${i}`} className="l-tray-side" style={k(i)}>
+            <span className="l-shade" />
           </div>
         ))}
       </div>

@@ -109,10 +109,10 @@
 }
 
 @layer components {
-  /* ---------- 배경: 젖빛 너머의 마른 꽃 ---------- */
+  /* ---------- 배경: 흐린 자연광의 스튜디오 ---------- */
   .bloom {
     position: fixed;
-    inset: calc(var(--space-12) * -1);
+    inset: -12px;
     z-index: 0;
     pointer-events: none;
   }
@@ -122,7 +122,7 @@
     height: 100%;
     object-fit: cover;
     /* 볕이 약하면 흐릿하고, 숨을 불어 밝아지면 또렷해진다 */
-    filter: blur(calc((1 - var(--light)) * 12px));
+    filter: blur(calc((1 - var(--light)) * 5px));
     transition: filter var(--duration-light) var(--ease-light);
   }
 
@@ -131,7 +131,7 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background: rgba(var(--frost-rgb), calc(0.3 - var(--light) * 0.3));
+    background: rgba(var(--frost-rgb), calc(0.18 - var(--light) * 0.15));
     transition: background-color var(--duration-light) var(--ease-light);
   }
 
@@ -361,13 +361,14 @@
   }
 
   /* ---------- 조명: 실물 렌더를 질감으로 입힌 3D 모형 ---------- */
-  /* --P = 패널 너비. 실제 비율: 패널 1.61P 높이, 받침 2.2P 정사각, 전체 약 2.7P */
+  /* --P = 프레임 너비. 패널은 프레임보다 살짝 안쪽으로, 받침은 더 좁게. */
   .lamp3d {
     --H: var(--lamp-height);
-    --P: calc(var(--H) / 3.1);
-    --spin: calc(var(--p) * -90deg - 16deg);
+    --P: calc(var(--H) / 2.62);
+    --spin: calc(var(--p) * -90deg - 31deg);
+    --metal: linear-gradient(90deg, #788084, #d5d7d6 15%, #f4f5f3 24%, #a3a9a9 33%, #e1e3e0 56%, #797f80 66%, #b5b9b8 76%, #f5f6f2 88%, #a4a9a7);
     position: relative;
-    width: calc(var(--P) * 2.3);
+    width: calc(var(--P) * 1.82);
     height: var(--H);
     perspective: calc(var(--H) * 4);
     perspective-origin: 50% 30%;
@@ -382,13 +383,13 @@
 
   .rig {
     position: absolute;
-    top: calc(var(--P) * 0.08);
+    top: calc(var(--P) * 0.16);
     left: 50%;
     width: 0;
     height: 0;
     transform-style: preserve-3d;
     transform-origin: 0 calc(var(--P) * 1.4);
-    transform: rotateX(-9deg) rotateY(var(--spin));
+    transform: rotateX(-12deg) rotateY(var(--spin));
   }
 
   .rig > *,
@@ -409,8 +410,7 @@
   .l-post,
   .l-bar,
   .l-stem,
-  .l-tray-side,
-  .l-servo > span {
+  .l-tray-side {
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
   }
@@ -418,7 +418,10 @@
   .l-tex {
     position: absolute;
     display: block;
-    max-width: none;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
     pointer-events: none;
     -webkit-user-drag: none;
     transition: filter var(--duration-light) var(--ease-light);
@@ -439,28 +442,29 @@
   .l-plate {
     width: calc(var(--P) * 1.24);
     height: calc(var(--P) * 1.24);
-    background: linear-gradient(135deg, var(--frost), var(--fog));
+    background: linear-gradient(140deg, #fbfcf9, #e9ebea 60%, #c7cbca);
+    box-shadow: inset 0 0 0 1px #fff;
     transform: translate(-50%, -50%) rotateX(90deg);
   }
 
   .l-plate-edge {
     width: calc(var(--P) * 1.24);
     height: calc(var(--P) * 0.025);
-    background: var(--fog);
+    background: linear-gradient(#fff, #bfc4c2);
     transform: translateX(-50%) rotateY(calc(var(--k) * 90deg)) translateZ(calc(var(--P) * 0.62));
   }
 
   .l-post {
-    width: calc(var(--P) * 0.09);
-    height: calc(var(--P) * 0.34);
-    background: linear-gradient(90deg, var(--alloy), var(--frost) 45%, var(--alloy));
+    width: calc(var(--P) * 0.13);
+    height: calc(var(--P) * 1.91);
+    background: var(--metal);
     transform: translate(-50%, calc(var(--P) * 0.025)) rotateY(calc(var(--k) * 90deg + 45deg)) translateZ(calc(var(--P) * 0.64));
   }
 
   .l-bar {
-    width: var(--P);
+    width: calc(var(--P) * 0.96);
     height: calc(var(--P) * 0.09);
-    background: linear-gradient(180deg, var(--frost), var(--alloy));
+    background: linear-gradient(180deg, #f7f8f6, #b6bdba 55%, #7f8787 60%, #d9dcda);
     transform: translate(-50%, calc(var(--P) * 0.27)) rotateY(calc(var(--k) * 90deg)) translateZ(calc(var(--P) * 0.47));
   }
 
@@ -476,17 +480,19 @@
 
   /* 패널 */
   .l-face {
-    width: var(--P);
-    height: calc(var(--P) * 1.61);
-    transform: translate(-50%, calc(var(--P) * 0.36)) rotateY(calc(var(--k) * 90deg)) translateZ(calc(var(--P) * 0.5));
+    width: calc(var(--P) * 0.94);
+    height: calc(var(--P) * 1.56);
+    transform: translate(-50%, calc(var(--P) * 0.34)) rotateY(calc(var(--k) * 90deg)) translateZ(calc(var(--P) * 0.53));
   }
 
   .l-panel {
     position: absolute;
     inset: 0;
     overflow: hidden;
+    border-radius: 2px;
+    background: linear-gradient(121deg, #f4f5f2, #cbd0cf);
     transform-origin: 50% 100%;
-    transform: rotateX(calc(var(--open) * -20deg));
+    transform: rotateX(calc(-4deg - var(--open) * 20deg));
     transition: transform var(--panel-ms, 0ms) var(--ease-panel) var(--panel-delay, 0ms);
   }
 
@@ -496,7 +502,7 @@
     inset: 0;
     background: radial-gradient(60% 45% at 50% 42%, rgba(var(--glow-rgb), 0.9), rgba(var(--glow-rgb), 0));
     mix-blend-mode: screen;
-    opacity: calc(var(--light) * 0.8);
+    opacity: calc(0.12 + var(--light) * 0.7);
     transition: opacity var(--duration-light) var(--ease-light);
     pointer-events: none;
   }
@@ -528,80 +534,40 @@
 
   /* 기둥 */
   .l-stem {
-    width: calc(var(--P) * 0.32);
-    height: calc(var(--P) * 0.27);
-    background: linear-gradient(90deg, var(--alloy), var(--frost) 50%, var(--alloy));
-    transform: translate(-50%, calc(var(--P) * 1.96)) rotateY(calc(var(--k) * 90deg)) translateZ(calc(var(--P) * 0.16));
+    width: calc(var(--P) * 0.115);
+    height: calc(var(--P) * 0.43);
+    background: var(--metal);
+    transform: translate(-50%, calc(var(--P) * 1.82)) rotateY(calc(var(--k) * 90deg + 45deg)) translateZ(calc(var(--P) * 0.38));
   }
 
   /* 받침 */
   .l-tray-top {
-    width: calc(var(--P) * 2.2);
-    height: calc(var(--P) * 2.2);
-    background: radial-gradient(circle at 50% 50%, var(--frost), var(--fog));
-    box-shadow: inset 0 0 0 calc(var(--P) * 0.03) rgba(var(--frost-rgb), 0.9);
-    transform: translate(-50%, calc(var(--P) * (2.25 - 1.1))) rotateX(90deg);
+    width: calc(var(--P) * 0.72);
+    height: calc(var(--P) * 0.72);
+    background: linear-gradient(125deg, #f7f8f5, #afb6b4);
+    box-shadow: inset 0 0 0 calc(var(--P) * 0.045) rgba(var(--frost-rgb), 0.9);
+    transform: translate(-50%, calc(var(--P) * 1.86)) rotateX(90deg);
   }
 
   [data-power="off"] .l-tray-top { filter: brightness(0.6); }
 
   .l-tray-side {
-    width: calc(var(--P) * 2.2);
-    height: calc(var(--P) * 0.47);
-    overflow: hidden;
-    transform: translate(-50%, calc(var(--P) * 2.25)) rotateY(calc(var(--k) * 90deg)) translateZ(calc(var(--P) * 1.1));
-  }
-
-  /* 서보: 검은 상자 + 실을 감는 흰 드럼 */
-  .l-servo {
-    width: calc(var(--P) * 0.34);
-    height: calc(var(--P) * 0.2);
-    transform:
-      translate(-50%, calc(var(--P) * 2.035))
-      rotateY(calc(var(--k) * 90deg))
-      translateZ(calc(var(--P) * 0.78))
-      translateX(calc(var(--P) * -0.28));
-  }
-
-  .l-servo > span {
-    position: absolute;
-    background: var(--ink);
-  }
-
-  .s-front,
-  .s-back { inset: 0; }
-  .s-front { transform: translateZ(calc(var(--P) * 0.085)); background: var(--ink); }
-  .s-back { transform: translateZ(calc(var(--P) * -0.085)) rotateY(180deg); }
-
-  .s-left,
-  .s-right {
-    top: 0;
-    left: calc(50% - var(--P) * 0.085);
-    width: calc(var(--P) * 0.17);
-    height: 100%;
-    filter: brightness(1.4);
-  }
-
-  .s-left { transform: translateX(calc(var(--P) * -0.17)) rotateY(-90deg); }
-  .s-right { transform: translateX(calc(var(--P) * 0.17)) rotateY(90deg); }
-
-  .s-top {
-    top: calc(var(--P) * -0.085);
-    left: 0;
-    width: 100%;
+    width: calc(var(--P) * 0.72);
     height: calc(var(--P) * 0.17);
-    filter: brightness(1.8);
-    transform: rotateX(90deg);
+    overflow: hidden;
+    background: repeating-linear-gradient(180deg, #edf0ed 0 9%, #c2c8c5 12% 25%, #8e9794 27% 29%, #dbe0dd 33%);
+    transform: translate(-50%, calc(var(--P) * 2.22)) rotateY(calc(var(--k) * 90deg)) translateZ(calc(var(--P) * 0.36));
   }
 
-  .l-servo > .s-drum {
-    top: calc(var(--P) * 0.02);
-    right: calc(var(--P) * 0.02);
-    width: calc(var(--P) * 0.13);
-    height: calc(var(--P) * 0.13);
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--fog) 30%, var(--frost) 32%);
-    transform: translateZ(calc(var(--P) * 0.1));
+  .l-float-shadow {
+    position: absolute;
+    left: 20%;
+    bottom: -3%;
+    width: 60%;
+    height: 5%;
+    background: radial-gradient(ellipse closest-side, #363c4640, transparent);
+    filter: blur(8px);
+    pointer-events: none;
   }
 
   /* 조명 뒤로 번지는 빛 */

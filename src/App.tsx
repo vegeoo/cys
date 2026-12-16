@@ -1,19 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react"
 import Cards from "./components/Cards"
-import LampTurntable, { type LampFace } from "./components/LampTurntable"
+import LampTurntable from "./components/LampTurntable"
 import { HW, type LinkStatus, type Source } from "./lib/lamp"
 import { useLamp } from "./lib/useLamp"
 import { CATEGORIES, PRODUCT } from "./product"
 
 const media = (file: string) => `${import.meta.env.BASE_URL}media/${file}`
-
-// 1~4면 실물 렌더와, 질감으로 쓸 앞 패널·받침 앞면의 위치(%)
-const LAMP_FACES: readonly LampFace[] = [
-  { src: media("lamp-1.webp"), panel: [26, 16.6, 43, 48.4], tray: [1.7, 84.1, 96.4, 14.4] },
-  { src: media("lamp-2.webp"), panel: [28.4, 19, 43.4, 46.3], tray: [3.7, 84.3, 92.6, 14.2] },
-  { src: media("lamp-3.webp"), panel: [31.3, 15.2, 42.6, 48.8], tray: [1, 84.4, 97.9, 14.1] },
-  { src: media("lamp-4.webp"), panel: [26.3, 12, 45.4, 47.5], tray: [9.7, 85.3, 80.5, 13.1] },
-]
 
 const SOURCES: { id: Source; label: string }[] = [
   { id: "demo", label: "Demo" },
@@ -134,9 +126,9 @@ export default function App() {
       data-deck={openCategory === null ? "closed" : "open"}
       style={{ "--light": light } as CSSProperties}
     >
-      {/* 배경: 젖빛 너머의 마른 꽃. 볕이 들수록 또렷해진다 */}
+      {/* 조명 뒤의 스튜디오 장면. 볕이 들수록 선명해진다. */}
       <div className="bloom" aria-hidden="true">
-        <img src={media("bloom.jpg")} alt="" />
+        <img src={media("lamp-studio.webp")} alt="" />
       </div>
       <div className="veil" aria-hidden="true" />
 
@@ -176,7 +168,6 @@ export default function App() {
 
         <div className="stage-lamp" ref={lampStageRef}>
           <LampTurntable
-            faces={LAMP_FACES}
             panels={state.panels}
             active={active}
             onOpen={() => setOpenCategory(active)}
