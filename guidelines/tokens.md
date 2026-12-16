@@ -1,6 +1,6 @@
 # 볕 BYEOT 디자인 토큰
 
-모든 색, 글꼴, 간격, 모서리, 움직임은 `styles/globals.css`의 CSS 변수로만 정의한다. 컴포넌트 안에 색이나 글꼴을 직접 쓰지 않는다. 웹사이트의 'Design System' 카드도 같은 값을 보여 준다.
+모든 색, 글꼴, 간격, 모서리, 움직임은 `styles/globals.css`에서 정의한다. 웹사이트의 'Design System' 카드에는 화면에 적용한 이유를 설명한다.
 
 ## 색
 
@@ -41,8 +41,8 @@
 | Number | Poppins 600 | clamp(12px, 1.1vw, 16px) | 오른쪽 번호 01–04 |
 | Menu | Poppins / Pretendard 600 | 14px | 연결 방식, 조명 전원 |
 | Readings | Poppins 400 / 700 | 14px / 18px | 온도·습도 라벨 / 값 |
-| Detail title | Pretendard 700 | `clamp(26px, 4vw, 42px)` / 18px | 상세정보 제목 / 소제목 |
-| Detail body | Poppins / Pretendard 400 | 16–17px | 상세정보 설명, 사양 |
+| Detail title | Poppins / Pretendard 700 | 19px | 상세정보 카드 제목 |
+| Detail body | Poppins / Pretendard 400 | 14px | 상세정보 설명, 사양 |
 | Korean | Pretendard | 글자 크기와 굵기는 위를 따름 | 한글은 위 글꼴에서 Pretendard로 표시 |
 
 - 글꼴은 npm 패키지(`@fontsource/poppins`, `pretendard`)로 넣어 외부 요청이 없다.
@@ -57,7 +57,8 @@
 
 | 토큰 | 값 | 용도 |
 | --- | --- | --- |
-| `--radius-panel` | 3px | 아크릴 패널, 상세정보 면 |
+| `--radius-panel` | 3px | 아크릴 패널 |
+| `--ticket-radius` | 14px | 상세정보 티켓 카드 |
 
 ## 움직임 (하드웨어와 같은 값)
 
@@ -72,5 +73,5 @@
 ## 반응형
 
 - 가로 화면: BYEOT.은 왼쪽 가운데, 온도와 습도는 오른쪽 카테고리 제목 아래 (조명 가로 37%, 카테고리 이름 가로 67%)
-- 세로 화면(가로 ≤ 세로): BYEOT. 위, 조명 가운데, 카테고리 이름 아래. 상세정보는 한 장에서 세로로 읽음
+- 세로 화면(가로 ≤ 세로): BYEOT. 위, 조명 가운데, 카테고리 이름 아래. 상세정보 카드는 가로로 넘김
 - 390px에서 가로 스크롤이 없어야 한다.

@@ -623,6 +623,9 @@
 
   /* ---------- 상세정보 ---------- */
   .deck {
+    --card-w: 288px;
+    --deck-gutter: var(--space-12);
+    --ticket-radius: 14px;
     position: fixed;
     inset: 0;
     z-index: 10;
@@ -660,10 +663,8 @@
   .deck-shell {
     position: relative;
     display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: var(--space-2);
-    width: min(680px, calc(100% - 2 * var(--edge)));
-    max-height: calc(100svh - 2 * var(--edge));
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 100%;
     pointer-events: none;
   }
 
@@ -672,6 +673,7 @@
     display: grid;
     width: 44px;
     height: 44px;
+    margin-inline-end: var(--deck-gutter);
     place-items: center;
     justify-self: end;
     border: 1px solid var(--ink-soft);
@@ -684,58 +686,144 @@
 
   .deck-close:hover { background: var(--ink); color: var(--frost); }
 
-  .detail-sheet {
-    min-height: 0;
-    min-width: 0;
-    padding: clamp(20px, 5vw, 48px);
-    overflow: auto;
-    overscroll-behavior: contain;
-    border-radius: var(--radius-panel);
-    background: var(--frost);
-    color: var(--ink);
-    font-size: 16px;
-    line-height: 1.65;
-    overflow-wrap: anywhere;
+  .deck-row {
+    position: relative;
+    display: flex;
+    gap: var(--space-6);
+    max-width: 100vw;
+    padding: var(--space-2) var(--deck-gutter) var(--space-8);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
     pointer-events: auto;
   }
 
-  .detail-sheet h2 {
-    margin-bottom: var(--space-4);
-    font-size: clamp(26px, 4vw, 42px);
-    line-height: 1.16;
-    text-wrap: balance;
+  .ticket {
+    position: relative;
+    display: grid;
+    flex: 0 0 var(--card-w);
+    grid-template-rows: 27% 24px minmax(0, 1fr);
+    height: min(560px, 80svh, calc(100svh - 100px));
+    color: var(--ink);
+    font-family: var(--font-display);
+    scroll-snap-align: center;
+    animation: ticket-out 620ms var(--ease-light) both;
+    animation-delay: calc(var(--i) * 70ms);
   }
 
-  .detail-sheet header > p { font-size: 17px; }
+  @keyframes ticket-out {
+    from {
+      opacity: 0;
+      transform: translateX(calc(-13vw - var(--i) * (var(--card-w) + var(--space-6)) * 0.6)) scale(0.6);
+    }
+  }
 
-  .detail-section {
+  .ticket-top,
+  .ticket-body {
+    border-radius: var(--ticket-radius);
+    background: var(--frost);
+  }
+
+  .ticket-top {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .ticket-bar {
+    margin-inline: calc(var(--space-3) * -1 - 2px);
+    border-radius: var(--space-3);
+    background: var(--frost);
+  }
+
+  .ticket-body {
+    min-height: 0;
+    min-width: 0;
+    padding: var(--space-8) var(--space-6) var(--space-6);
+    overflow: auto;
+    overscroll-behavior: contain;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .ticket-body h2 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+
+  .ticket-text,
+  .ticket-rows { margin-top: var(--space-4); }
+
+  .ticket-reading {
     margin-top: var(--space-6);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--fog);
-  }
-
-  .detail-section h3 {
-    margin-bottom: var(--space-1);
-    font-size: 18px;
-  }
-
-  .detail-reading {
-    margin-top: var(--space-2);
     color: var(--moss);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
 
-  .detail-specs { margin-top: var(--space-2); }
-
-  .detail-specs > div {
-    display: grid;
-    grid-template-columns: 4em minmax(0, 1fr);
-    column-gap: var(--space-3);
+  .ticket-rows > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
     padding-block: var(--space-1);
+    border-top: 1px solid var(--fog);
   }
 
-  .detail-specs dt { color: var(--ink-soft); }
+  .ticket-rows dt { color: var(--ink-soft); }
+  .ticket-rows dd { text-align: right; }
+
+  .ticket-sketch {
+    width: min(62%, 152px);
+    height: 86%;
+    stroke: var(--ink-soft);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ticket-sketch .sketch-fill { fill: var(--fog); }
+
+  .ticket-light {
+    width: min(50%, 128px);
+    aspect-ratio: 1;
+    background: radial-gradient(closest-side, rgba(var(--glow-rgb), calc(0.25 + var(--value) * 0.75)), transparent 85%);
+  }
+
+  .ticket-materials,
+  .ticket-bloom { display: flex; gap: var(--space-3); }
+
+  .ticket-materials span {
+    width: 34px;
+    aspect-ratio: 1;
+    border: 1px solid var(--fog);
+    border-radius: var(--radius-panel);
+    background: var(--frost);
+  }
+
+  .ticket-materials span:nth-child(2) { background: var(--leaf); }
+  .ticket-materials span:nth-child(3) { background: var(--alloy); }
+
+  .ticket-bloom span {
+    position: relative;
+    width: 56px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+    background: var(--fog);
+  }
+
+  .ticket-bloom span::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: center / cover url("/media/bloom.jpg");
+  }
+
+  .ticket-bloom span:first-child::after { filter: blur(4px); }
+  .ticket-type { font-size: 38px; font-weight: 700; }
 
   /* ---------- 세로 화면 (휴대폰, 세로 태블릿) ---------- */
   @media (max-aspect-ratio: 1/1) {
@@ -777,6 +865,16 @@
       white-space: nowrap;
     }
 
+    .deck {
+      --card-w: min(300px, 82vw);
+      --deck-gutter: calc((100vw - var(--card-w)) / 2);
+    }
+
+    .ticket { height: min(600px, 82svh, calc(100svh - 100px)); }
+
+    @keyframes ticket-out {
+      from { opacity: 0; transform: translateY(var(--space-16)) scale(0.8); }
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
