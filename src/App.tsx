@@ -144,7 +144,8 @@ export default function App() {
             </div>
           )}
           <p className="stage-hint">
-            {lamp.source === "demo" ? "Click the panel  /  Hold to breathe" : "Click the panel"}
+            <span className="stage-touch-hint">{lamp.source === "demo" ? "Tap the panel / " : "Tap the panel"}</span>
+            {lamp.source === "demo" ? "Hold to breathe" : null}
           </p>
         </div>
 

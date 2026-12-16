@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react"
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react"
 import { usePanelTiming } from "../lib/useLamp"
 
 type Props = {
@@ -16,6 +16,7 @@ export default function Lamp3D({ panels, active, onOpen, onBreath, label }: Prop
   const timing = usePanelTiming(panels)
   const holdTimer = useRef<number | null>(null)
   const holding = useRef(false)
+  const [hoveredPanel, setHoveredPanel] = useState<number | null>(null)
 
   const start = () => {
     holding.current = false
@@ -88,6 +89,11 @@ export default function Lamp3D({ panels, active, onOpen, onBreath, label }: Prop
           <div key={`face${i}`} className={i === active ? "l-face is-active" : "l-face"} style={{ "--k": i } as CSSProperties}>
             <div
               className="l-panel"
+              data-hovered={hoveredPanel === i}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") setHoveredPanel(i)
+              }}
+              onPointerLeave={() => setHoveredPanel((current) => current === i ? null : current)}
               style={
                 {
                   "--open": open,
@@ -99,6 +105,7 @@ export default function Lamp3D({ panels, active, onOpen, onBreath, label }: Prop
               <span className="l-knot" />
               <span className="l-num">{String(i + 1).padStart(2, "0")}</span>
               <span className="l-hinge" />
+              <span className="l-panel-hint" aria-hidden="true">Click the panel</span>
             </div>
           </div>
         ))}
