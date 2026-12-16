@@ -135,14 +135,6 @@ export default function App() {
             onBreath={lamp.setBreathing}
             label={`${category.title} 패널. 눌러서 카드 열기, 길게 눌러 숨 불기`}
           />
-          {atStart && (
-            <div className="scroll-cue">
-              <span>scroll</span>
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M8 2.5v10m-4-4 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
-          )}
           <p className="stage-hint">
             <span className="stage-touch-hint">{lamp.source === "demo" ? "Tap the panel / " : "Tap the panel"}</span>
             {lamp.source === "demo" ? "Hold to breathe" : null}
@@ -163,6 +155,14 @@ export default function App() {
               </div>
             ))}
           </dl>
+          {atStart && (
+            <div className="scroll-cue">
+              <span>scroll</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 2.5v10m-4-4 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+          )}
         </div>
 
         <nav className="bottom-nav" aria-label="조명 전원">

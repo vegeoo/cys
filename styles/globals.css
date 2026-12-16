@@ -263,8 +263,8 @@
 
   .scroll-cue {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: calc(100% + var(--space-6));
+    right: var(--space-8);
     display: grid;
     justify-items: center;
     gap: var(--space-1);
@@ -274,12 +274,7 @@
     letter-spacing: 0.08em;
     line-height: 1.2;
     pointer-events: none;
-    translate: -50% -50%;
     animation: scroll-hop 1500ms ease-in-out 3;
-  }
-
-  .stage-lamp:has(.l-panel[data-hovered="true"], .lamp3d:focus-visible) .scroll-cue {
-    visibility: hidden;
   }
 
   @keyframes scroll-hop {
@@ -984,6 +979,7 @@
 
     .title { font-size: clamp(32px, 9vw, 56px); }
     .stage-readings { margin-top: var(--space-3); }
+    .scroll-cue { top: auto; right: 0; bottom: 0; }
 
     .top-nav { top: var(--space-3); gap: var(--space-8); }
 
