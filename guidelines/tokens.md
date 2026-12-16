@@ -41,12 +41,12 @@
 | Number | Poppins 600 | clamp(12px, 1.1vw, 16px) | 오른쪽 번호 01–04 |
 | Menu | Poppins / Pretendard 600 | 14px | 연결 방식, 조명 전원 |
 | Readings | Poppins 400 / 700 | 14px / 18px | 온도·습도 라벨 / 값 |
-| Detail title | Poppins / Pretendard 700 | 15–24px | 사진 위 상세정보 제목 |
-| Detail body | Poppins / Pretendard 400 | 14px | 상세정보 설명, 사양 |
-| Editorial wordmark | Georgia / Times New Roman | 26px | 넓은 지면 첫 사진의 BYEOT |
+| Detail title | Noto Serif KR 600 | 18–28px | 상세정보 라벨 제목 |
+| Detail body | Noto Serif KR 400 | 14–17px | 상세정보 설명, 사양 |
+| Detail number | Georgia / Times New Roman | 29–49px | 라벨 순서 |
 | Korean | Pretendard | 글자 크기와 굵기는 위를 따름 | 한글은 위 글꼴에서 Pretendard로 표시 |
 
-- 글꼴은 npm 패키지(`@fontsource/poppins`, `pretendard`)로 넣어 외부 요청이 없다.
+- 첫 화면 글꼴은 npm 패키지(`@fontsource/poppins`, `pretendard`)로 제공하며, 라벨의 Noto Serif KR은 Google Fonts에서 불러온다.
 
 ## 간격
 
@@ -74,5 +74,5 @@
 
 - 가로 화면: BYEOT.은 왼쪽 가운데, 온도와 습도는 오른쪽 카테고리 제목 아래 (조명 가로 37%, 카테고리 이름 가로 67%)
 - 세로 화면(가로 ≤ 세로): BYEOT. 위, 조명 가운데, 카테고리 이름 아래.
-- 상세정보: 4:5 지면 안에 사진 3장 또는 4장을 같은 높이로 쌓고, 한 화면에 들어오도록 지면 크기를 제한함.
+- 상세정보: 흐릿한 기존 화면 위에 직조 질감 라벨을 세로로 쌓음. 화면이 낮으면 라벨 목록만 세로로 스크롤함.
 - 390px에서 가로 스크롤이 없어야 한다.

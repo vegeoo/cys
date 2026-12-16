@@ -623,9 +623,9 @@
 
   /* ---------- 상세정보 ---------- */
   .deck {
-    --folio-black: #080808;
-    --folio-paper: #dedbd2;
-    --folio-white: #fff;
+    --label-paper: #f3f0e6;
+    --label-ink: #222017;
+    --label-serif: "Noto Serif KR", "Batang", Georgia, serif;
     position: fixed;
     inset: 0;
     z-index: 10;
@@ -644,147 +644,139 @@
     place-items: center;
   }
 
-  .deck::backdrop { background: transparent; }
+  .deck::backdrop {
+    background: rgba(231, 228, 216, 0.45);
+    backdrop-filter: blur(13px);
+    -webkit-backdrop-filter: blur(13px);
+  }
 
   .deck-backdrop {
     position: absolute;
     inset: 0;
-    background: var(--folio-black);
   }
 
   .deck-shell {
     position: relative;
-    width: min(900px, calc(100vw - 20px), calc((100svh - 64px) * 0.8));
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    width: min(660px, calc(100% - 24px));
+    max-height: calc(100% - 16px);
+    color: var(--label-ink);
   }
 
-  .folio-header {
+  .label-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-2);
-    color: var(--folio-white);
-    font-size: var(--text-sm);
+    padding: 0 3px var(--space-2);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    font-weight: 700;
   }
 
-  .folio-credit { color: #d0cdc6; }
+  .label-header p {
+    background: var(--label-paper);
+    padding: 4px 8px;
+  }
 
   .deck-close {
     display: grid;
     flex: 0 0 44px;
     min-height: 44px;
     place-items: center;
-    color: var(--folio-white);
+    color: var(--label-ink);
+    background: var(--label-paper);
   }
 
-  .deck-close:hover { background: #252525; }
-  .deck-close:focus-visible { outline-color: var(--folio-white); outline-offset: -2px; }
+  .deck-close:hover { background: #ded8c9; }
+  .deck-close:focus-visible { outline-color: var(--label-ink); outline-offset: -4px; }
 
-  .folio-page {
-    box-sizing: border-box;
-    aspect-ratio: 4 / 5;
+  .label-stack {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(var(--panels), minmax(0, 1fr));
-    gap: 3.7%;
-    padding: 3% 3.7%;
-    background: var(--folio-paper);
-    container-type: inline-size;
-  }
-
-  .folio-panel {
-    position: relative;
-    display: grid;
-    align-items: end;
-    min-width: 0;
+    align-content: start;
+    gap: clamp(12px, 3.4svh, 42px);
+    padding: 2px 4px 5px;
+    overflow: auto;
+    overscroll-behavior: contain;
     min-height: 0;
-    isolation: isolate;
-    background: #353431;
-    color: var(--folio-white);
   }
 
-  .folio-media {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-  }
-
-  .folio-media[data-missing] {
-    background: linear-gradient(135deg, #77746d, #363430);
-  }
-
-  .folio-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 48%;
-    filter: grayscale(1) contrast(0.9);
-  }
-
-  .folio-panel--rain img,
-  .folio-panel--steam img,
-  .folio-panel--bloom img { object-position: center 42%; }
-
-  .folio-caption {
-    position: relative;
+  .detail-label {
+    box-sizing: border-box;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: end;
-    gap: 3px;
-    padding: clamp(5px, 1.8cqw, 16px);
-    background: linear-gradient(0deg, rgba(8, 8, 8, 0.92), rgba(8, 8, 8, 0.72));
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: clamp(10px, 2.1vw, 25px);
+    row-gap: var(--space-2);
+    min-width: 0;
+    min-height: clamp(90px, 15svh, 166px);
+    padding: clamp(12px, 2.2svh, 24px) clamp(13px, 4vw, 38px);
+    border: 1px solid #e5e0d2;
+    border-top-color: #fffdf5;
+    border-bottom-color: #b9b09b;
+    background-color: var(--label-paper);
+    background-image:
+      repeating-linear-gradient(90deg, rgba(95, 79, 52, 0.09) 0 1px, rgba(255, 255, 255, 0.22) 1px 2px, transparent 2px 3px),
+      repeating-linear-gradient(0deg, rgba(95, 79, 52, 0.06) 0 1px, transparent 1px 3px),
+      linear-gradient(165deg, #fbf8ef, #eae5d7);
+    box-shadow: 0 2px 2px rgba(67, 59, 41, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.62);
+    font-family: var(--label-serif);
+    font-size: clamp(14px, 1.5vw, 17px);
+    line-height: 1.48;
+    overflow-wrap: anywhere;
+  }
+
+  .label-index {
+    grid-row: 1 / span 2;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(29px, 5.5vw, 49px);
+    line-height: 0.95;
+  }
+
+  .label-copy { display: grid; gap: 5px; }
+
+  .label-copy h2 {
+    font-size: clamp(18px, 2.7vw, 28px);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+  }
+
+  .label-copy dl,
+  .label-copy dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+  }
+
+  .label-copy dl { column-gap: 16px; }
+  .label-copy dt { font-weight: 700; }
+
+  .label-reading {
+    grid-column: 2;
+    justify-self: end;
     font-size: var(--text-sm);
-    line-height: 1.18;
-  }
-
-  .folio-caption::before {
-    position: absolute;
-    inset: auto 0 100%;
-    height: 24px;
-    content: "";
-    background: linear-gradient(transparent, rgba(8, 8, 8, 0.72));
-    pointer-events: none;
-  }
-
-  .folio-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 8px;
-  }
-
-  .folio-heading h2 {
-    font-size: clamp(15px, 3.2cqw, 24px);
-    line-height: 1.1;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
   }
 
-  .folio-reading { font-variant-numeric: tabular-nums; }
-
-  .folio-text dl,
-  .folio-text dl > div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 4px;
-  }
-
-  .folio-text dl { column-gap: 12px; }
-  .folio-text dt { font-weight: 700; }
-  .folio-wordmark { display: none; }
-
-  @container (min-width: 500px) {
-    .folio-caption {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.35fr) auto;
-      gap: var(--space-4);
-      line-height: 1.35;
+  @media (max-height: 640px) {
+    .label-stack { gap: 12px; }
+    .detail-label {
+      min-height: 0;
+      padding-block: 10px;
+      row-gap: 4px;
     }
-    .folio-heading { flex-direction: column; gap: var(--space-1); }
-    .folio-wordmark {
-      display: block;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 26px;
-      line-height: 1;
+    .label-reading { justify-self: start; }
+  }
+
+  @media (max-height: 480px) and (min-width: 520px) {
+    .label-stack { gap: 8px; }
+    .detail-label { padding-block: 7px; }
+    .label-copy h2 {
+      font-size: 18px;
     }
   }
 
