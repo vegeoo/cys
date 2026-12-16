@@ -276,6 +276,7 @@
     letter-spacing: 0.08em;
     line-height: 1.2;
     pointer-events: none;
+    translate: 8px;
     animation: scroll-hop 1500ms ease-in-out 3;
   }
 
@@ -328,7 +329,7 @@
       right: auto;
       left: calc(var(--panel-edge-offset, var(--scroll-left) - var(--stage-copy-left) - var(--space-4)) + 2px);
       width: max-content;
-      translate: 0 -50%;
+      translate: 8px -50%;
     }
   }
 
